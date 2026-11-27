@@ -1386,6 +1386,132 @@
               ],
               "foregroundEvents": [
               ]
+            },
+            {
+              "name": "Alcibiades",
+              "style": "greek",
+              "importance": "major",
+              "timespan": {
+                "startApproximate": "true",
+                "start": "450 BC",
+                "endApproximate": "true",
+                "end": "404 BC"
+              },
+              "titles": [
+                {
+                  "name": "soldier",
+                  "timespan": {
+                    "start": "439 BC",
+                    "end": "415 BC"
+                  }
+                },
+                {
+                  "name": "exile",
+                  "timespan": {
+                    "start": "415 BC",
+                    "end": "407 BC"
+                  }
+                },
+                {
+                  "name": "traitor",
+                  "timespan": {
+                    "start": "415 BC",
+                    "end": "412 BC"
+                  }
+                },
+                {
+                  "name": "traitor",
+                  "timespan": {
+                    "start": "412 BC",
+                    "end": "411 BC"
+                  }
+                }
+              ],
+              "foregroundEvents": [
+                {
+                  "name": "Battle of Potidaea",
+                  "style": "backgroundBattle",
+                  "timespan": {
+                    "start": "7/432 BC",
+                    "duration": "1d"
+                  }
+                },
+                {
+                  "name": "Battle of Delium",
+                  "style": "backgroundBattle",
+                  "timespan": {
+                    "start": "7/424 BC",
+                    "duration": "1d"
+                  }
+                },
+                {
+                  "name": "Battle of Abydos",
+                  "style": "victory",
+                  "timespan": {
+                    "start": "11/411 BC",
+                    "duration": "1d"
+                  }
+                },
+                {
+                  "name": "Battle of Cyzicus",
+                  "style": "victory",
+                  "timespan": {
+                    "start": "6/410 BC",
+                    "duration": "1d"
+                  }
+                },
+                {
+                  "name": "Battle of Notium",
+                  "style": "defeat",
+                  "timespan": {
+                    "start": "6/406 BC",
+                    "duration": "1d"
+                  }
+                },
+                {
+                  "name": "Battle of Aegospotami",
+                  "style": "backgroundBattle",
+                  "timespan": {
+                    "start": "6/405 BC",
+                    "duration": "1d"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Phocion",
+              "style": "greek",
+              "importance": "semimajor",
+              "timespan": {
+                "startApproximate": "true",
+                "start": "402 BC",
+                "endApproximate": "true",
+                "end": "318 BC"
+              },
+              "titles": [
+                {
+                  "name": "strategos",
+                  "timespan": {
+                    "start": "349 BC",
+                    "end": "318 BC"
+                  }
+                }
+              ],
+              "foregroundEvents": [
+              ]
+            },
+            {
+              "name": "Demosthenes",
+              "style": "greek",
+              "importance": "semimajor",
+              "timespan": {
+                "start": "384 BC",
+                "end": "10/12/322 BC"
+              },
+              "titles": [
+              ],
+              "foregroundEvents": [
+              ]
             }
           ]
         },
@@ -1535,191 +1661,8 @@
           ]
         },
         {
-          "name": "Plutarch",
-          "backgroundEvents": [
-            {
-              "name": "First War of the Diadochi",
-              "style": "backgroundWar",
-              "timespan": {
-                "start": "321 BC",
-                "end": "319 BC"
-              }
-            },
-            {
-              "name": "Second War of the Diadochi",
-              "style": "backgroundWar",
-              "timespan": {
-                "start": "318 BC",
-                "end": "316 BC"
-              }
-            },
-            {
-              "name": "Cleomenean War",
-              "style": "backgroundWar",
-              "timespan": {
-                "start": "229 BC",
-                "end": "7/222 BC"
-              }
-            },
-            {
-              "name": "Battle of Sellasia",
-              "style": "backgroundBattle",
-              "timespan": {
-                "start": "7/222 BC",
-                "duration": "1d"
-              }
-            }
-          ],
+          "name": "Thebes",
           "people": [
-            {
-              "name": "Lysander",
-              "style": "greek",
-              "importance": "major",
-              "timespan": {
-                "startApproximate": "true",
-                "start": "454 BC",
-                "end": "6/395 BC"
-              },
-              "titles": [
-                {
-                  "name": "admiral",
-                  "timespan": {
-                    "start": "408 BC",
-                    "end": "404 BC"
-                  }
-                },
-                {
-                  "name": "general",
-                  "timespan": {
-                    "start": "395 BC",
-                    "end": "6/395 BC"
-                  }
-                }
-              ],
-              "foregroundEvents": [
-                {
-                  "name": "Battle of Notium",
-                  "style": "victory",
-                  "timespan": {
-                    "start": "6/406 BC",
-                    "duration": "1d"
-                  }
-                },
-                {
-                  "name": "Battle of Haliartus",
-                  "style": "defeat",
-                  "timespan": {
-                    "start": "6/395 BC",
-                    "duration": "1d"
-                  }
-                }
-              ]
-            },
-            {
-              "name": "Alcibiades",
-              "style": "greek",
-              "importance": "major",
-              "timespan": {
-                "startApproximate": "true",
-                "start": "450 BC",
-                "endApproximate": "true",
-                "end": "404 BC"
-              },
-              "titles": [
-                {
-                  "name": "soldier",
-                  "timespan": {
-                    "start": "439 BC",
-                    "end": "415 BC"
-                  }
-                },
-                {
-                  "name": "exile",
-                  "timespan": {
-                    "start": "415 BC",
-                    "end": "407 BC"
-                  }
-                },
-                {
-                  "name": "traitor",
-                  "timespan": {
-                    "start": "415 BC",
-                    "end": "412 BC"
-                  }
-                },
-                {
-                  "name": "traitor",
-                  "timespan": {
-                    "start": "412 BC",
-                    "end": "411 BC"
-                  }
-                }
-              ],
-              "foregroundEvents": [
-                {
-                  "name": "Battle of Potidaea",
-                  "style": "backgroundBattle",
-                  "timespan": {
-                    "start": "7/432 BC",
-                    "duration": "1d"
-                  }
-                },
-                {
-                  "name": "Battle of Delium",
-                  "style": "backgroundBattle",
-                  "timespan": {
-                    "start": "7/424 BC",
-                    "duration": "1d"
-                  }
-                },
-                {
-                  "name": "Battle of Abydos",
-                  "style": "victory",
-                  "timespan": {
-                    "start": "11/411 BC",
-                    "duration": "1d"
-                  }
-                },
-                {
-                  "name": "Battle of Cyzicus",
-                  "style": "victory",
-                  "timespan": {
-                    "start": "6/410 BC",
-                    "duration": "1d"
-                  }
-                },
-                {
-                  "name": "Battle of Notium",
-                  "style": "defeat",
-                  "timespan": {
-                    "start": "6/406 BC",
-                    "duration": "1d"
-                  }
-                },
-                {
-                  "name": "Battle of Aegospotami",
-                  "style": "backgroundBattle",
-                  "timespan": {
-                    "start": "6/405 BC",
-                    "duration": "1d"
-                  }
-                }
-              ]
-            },
-            {
-              "name": "Agesilaus II",
-              "style": "greek",
-              "importance": "minor",
-              "timespan": {
-                "startApproximate": "true",
-                "start": "445 BC",
-                "end": "359 BC"
-              },
-              "titles": [
-              ],
-              "foregroundEvents": [
-              ]
-            },
             {
               "name": "Epaminondas",
               "style": "greek",
@@ -1806,7 +1749,12 @@
                   }
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "name": "Corinth",
+          "people": [
             {
               "name": "Timoleon",
               "style": "greek",
@@ -1820,7 +1768,75 @@
               ],
               "foregroundEvents": [
               ]
+            }
+          ]
+        },
+        {
+          "name": "Sparta",
+          "people": [
+            {
+              "name": "Lysander",
+              "style": "greek",
+              "importance": "major",
+              "timespan": {
+                "startApproximate": "true",
+                "start": "454 BC",
+                "end": "6/395 BC"
+              },
+              "titles": [
+                {
+                  "name": "admiral",
+                  "timespan": {
+                    "start": "408 BC",
+                    "end": "404 BC"
+                  }
+                },
+                {
+                  "name": "general",
+                  "timespan": {
+                    "start": "395 BC",
+                    "end": "6/395 BC"
+                  }
+                }
+              ],
+              "foregroundEvents": [
+                {
+                  "name": "Battle of Notium",
+                  "style": "victory",
+                  "timespan": {
+                    "start": "6/406 BC",
+                    "duration": "1d"
+                  }
+                },
+                {
+                  "name": "Battle of Haliartus",
+                  "style": "defeat",
+                  "timespan": {
+                    "start": "6/395 BC",
+                    "duration": "1d"
+                  }
+                }
+              ]
             },
+            {
+              "name": "Agesilaus II",
+              "style": "greek",
+              "importance": "minor",
+              "timespan": {
+                "startApproximate": "true",
+                "start": "445 BC",
+                "end": "359 BC"
+              },
+              "titles": [
+              ],
+              "foregroundEvents": [
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Syracuse",
+          "people": [
             {
               "name": "Dion",
               "style": "greek",
@@ -1833,43 +1849,46 @@
               ],
               "foregroundEvents": [
               ]
+            }
+          ]
+        },
+        {
+          "name": "Plutarch",
+          "backgroundEvents": [
+            {
+              "name": "First War of the Diadochi",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "321 BC",
+                "end": "319 BC"
+              }
             },
             {
-              "pageBreak": true,
-              "name": "Phocion",
-              "style": "greek",
-              "importance": "semimajor",
+              "name": "Second War of the Diadochi",
+              "style": "backgroundWar",
               "timespan": {
-                "startApproximate": "true",
-                "start": "402 BC",
-                "endApproximate": "true",
-                "end": "318 BC"
-              },
-              "titles": [
-                {
-                  "name": "strategos",
-                  "timespan": {
-                    "start": "349 BC",
-                    "end": "318 BC"
-                  }
-                }
-              ],
-              "foregroundEvents": [
-              ]
+                "start": "318 BC",
+                "end": "316 BC"
+              }
             },
             {
-              "name": "Demosthenes",
-              "style": "greek",
-              "importance": "semimajor",
+              "name": "Cleomenean War",
+              "style": "backgroundWar",
               "timespan": {
-                "start": "384 BC",
-                "end": "10/12/322 BC"
-              },
-              "titles": [
-              ],
-              "foregroundEvents": [
-              ]
+                "start": "229 BC",
+                "end": "7/222 BC"
+              }
             },
+            {
+              "name": "Battle of Sellasia",
+              "style": "backgroundBattle",
+              "timespan": {
+                "start": "7/222 BC",
+                "duration": "1d"
+              }
+            }
+          ],
+          "people": [
             {
               "name": "Eumenes",
               "style": "greek",
