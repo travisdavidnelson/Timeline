@@ -1793,6 +1793,35 @@
           ],
           "people": [
             {
+              "name": "Leonidas I",
+              "style": "greek",
+              "importance": "major",
+              "timespan": {
+                "startApproximate": "true",
+                "start": "540 BC",
+                "end": "8/11/480 BC"
+              },
+              "titles": [
+                {
+                  "name": "king",
+                  "timespan": {
+                    "start": "489 BC",
+                    "end": "8/11/480 BC"
+                  }
+                }
+              ],
+              "foregroundEvents": [
+                {
+                  "name": "Battle of Thermopylae",
+                  "style": "victory",
+                  "timespan": {
+                    "start": "8/480 BC",
+                    "end": "8/11/480 BC"
+                  }
+                }
+              ]
+            },
+            {
               "name": "Lysander",
               "style": "greek",
               "importance": "major",
