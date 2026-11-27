@@ -911,8 +911,30 @@
       ]
     },
     {
-      "name": "Ionia",
+      "name": "Mythical Greece",
       "yStart": 0,
+      "dynasties": [
+        {
+          "name": "Early Greece",
+          "people": [
+            {
+              "name": "Homer?",
+              "style": "greek",
+              "importance": "transformational",
+              "timespan": {
+                "startApproximate": "true",
+                "start": "800 BC",
+                "endApproximate": "true",
+                "end": "701 BC"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Classical Greece",
+      "pageBreak": true,
       "dynasties": [
         {
           "name": "Ionia",
@@ -972,31 +994,8 @@
               }
             }
           ]
-        }
-      ]
-    },
-    {
-      "name": "Athens",
-      "pageBreak": false,
-      "dynasties": [
-        {
-          "name": "Early Greece",
-          "people": [
-            {
-              "name": "Homer?",
-              "style": "greek",
-              "importance": "transformational",
-              "timespan": {
-                "startApproximate": "true",
-                "start": "800 BC",
-                "endApproximate": "true",
-                "end": "701 BC"
-              }
-            }
-          ]
         },
         {
-          "pageBreak": true,
           "name": "Athens",
           "backgroundEvents": [
             {
