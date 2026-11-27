@@ -1773,6 +1773,24 @@
         },
         {
           "name": "Sparta",
+          "backgroundEvents": [
+            {
+              "name": "Cleomenean War",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "229 BC",
+                "end": "7/222 BC"
+              }
+            },
+            {
+              "name": "Battle of Sellasia",
+              "style": "backgroundBattle",
+              "timespan": {
+                "start": "7/222 BC",
+                "duration": "1d"
+              }
+            }
+          ],
           "people": [
             {
               "name": "Lysander",
@@ -1904,40 +1922,6 @@
         },
         {
           "name": "Achaean League",
-          "backgroundEvents": [
-            {
-              "name": "First War of the Diadochi",
-              "style": "backgroundWar",
-              "timespan": {
-                "start": "321 BC",
-                "end": "319 BC"
-              }
-            },
-            {
-              "name": "Second War of the Diadochi",
-              "style": "backgroundWar",
-              "timespan": {
-                "start": "318 BC",
-                "end": "316 BC"
-              }
-            },
-            {
-              "name": "Cleomenean War",
-              "style": "backgroundWar",
-              "timespan": {
-                "start": "229 BC",
-                "end": "7/222 BC"
-              }
-            },
-            {
-              "name": "Battle of Sellasia",
-              "style": "backgroundBattle",
-              "timespan": {
-                "start": "7/222 BC",
-                "duration": "1d"
-              }
-            }
-          ],
           "people": [
             {
               "name": "Aratus of Sicyon",
@@ -2082,6 +2066,22 @@
               "timespan": {
                 "start": "6/323 BC",
                 "duration": "1m"
+              }
+            },
+            {
+              "name": "First War of the Diadochi",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "321 BC",
+                "end": "319 BC"
+              }
+            },
+            {
+              "name": "Second War of the Diadochi",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "318 BC",
+                "end": "316 BC"
               }
             }
           ],
