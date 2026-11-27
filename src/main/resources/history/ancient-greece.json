@@ -1831,219 +1831,6 @@
               ],
               "foregroundEvents": [
               ]
-            }
-          ]
-        },
-        {
-          "name": "Syracuse",
-          "people": [
-            {
-              "name": "Dion",
-              "style": "greek",
-              "importance": "minor",
-              "timespan": {
-                "start": "408 BC",
-                "end": "354 BC"
-              },
-              "titles": [
-              ],
-              "foregroundEvents": [
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Plutarch",
-          "backgroundEvents": [
-            {
-              "name": "First War of the Diadochi",
-              "style": "backgroundWar",
-              "timespan": {
-                "start": "321 BC",
-                "end": "319 BC"
-              }
-            },
-            {
-              "name": "Second War of the Diadochi",
-              "style": "backgroundWar",
-              "timespan": {
-                "start": "318 BC",
-                "end": "316 BC"
-              }
-            },
-            {
-              "name": "Cleomenean War",
-              "style": "backgroundWar",
-              "timespan": {
-                "start": "229 BC",
-                "end": "7/222 BC"
-              }
-            },
-            {
-              "name": "Battle of Sellasia",
-              "style": "backgroundBattle",
-              "timespan": {
-                "start": "7/222 BC",
-                "duration": "1d"
-              }
-            }
-          ],
-          "people": [
-            {
-              "name": "Eumenes",
-              "style": "greek",
-              "importance": "semimajor",
-              "timespan": {
-                "start": "361 BC",
-                "end": "315 BC"
-              },
-              "titles": [
-              ],
-              "foregroundEvents": [
-                {
-                  "name": "Battle of the Hellespont (321 BC)",
-                  "style": "victory",
-                  "timespan": {
-                    "start": "7/321 BC",
-                    "duration": "1d"
-                  }
-                },
-                {
-                  "name": "Battle of the Orkynia",
-                  "style": "defeat",
-                  "timespan": {
-                    "start": "319 BC",
-                    "duration": "1d"
-                  }
-                },
-                {
-                  "name": "Battle of the River Coprates",
-                  "style": "victory",
-                  "timespan": {
-                    "start": "7/316 BC",
-                    "duration": "1d"
-                  }
-                },
-                {
-                  "name": "Battle of Gabiene",
-                  "style": "defeat",
-                  "timespan": {
-                    "start": "315 BC",
-                    "duration": "1d"
-                  }
-                }
-              ]
-            },
-            {
-              "name": "Alexander the Great",
-              "style": "macedon",
-              "importance": "transformational",
-              "annotation": "The Great",
-              "timespan": {
-                "start": "7/20/356 BC",
-                "end": "6/11/323 BC"
-              },
-              "titles": [
-                {
-                  "name": "king",
-                  "timespan": {
-                    "start": "336 BC",
-                    "end": "6/11/323 BC"
-                  }
-                }
-              ],
-              "foregroundEvents": [
-                {
-                  "name": "Battle of the Granicus",
-                  "style": "victory",
-                  "timespan": {
-                    "start": "5/3/334 BC",
-                    "duration": "1d"
-                  }
-                },
-                {
-                  "name": "Battle of Issus",
-                  "style": "victory",
-                  "timespan": {
-                    "start": "11/5/333 BC",
-                    "duration": "1d"
-                  }
-                },
-                {
-                  "name": "Battle of Gaugamela",
-                  "style": "victory",
-                  "timespan": {
-                    "start": "10/1/331 BC",
-                    "duration": "1d"
-                  }
-                }
-              ]
-            },
-            {
-              "name": "Demetrius",
-              "style": "greek",
-              "importance": "semimajor",
-              "timespan": {
-                "start": "337 BC",
-                "end": "283 BC"
-              },
-              "titles": [
-              ],
-              "foregroundEvents": [
-              ]
-            },
-            {
-              "name": "Pyrrhus of Epirus",
-              "style": "macedon",
-              "importance": "major",
-              "timespan": {
-                "start": "319 BC",
-                "end": "272 BC"
-              },
-              "titles": [
-                {
-                  "name": "king",
-                  "timespan": {
-                    "start": "307 BC",
-                    "end": "302 BC"
-                  }
-                },
-                {
-                  "name": "king",
-                  "timespan": {
-                    "start": "297 BC",
-                    "end": "272 BC"
-                  }
-                }
-              ]
-            },
-            {
-              "name": "Aratus of Sicyon",
-              "style": "greek",
-              "importance": "semimajor",
-              "timespan": {
-                "start": "271 BC",
-                "end": "213 BC"
-              },
-              "titles": [
-                {
-                  "name": "strategos",
-                  "timespan": {
-                    "start": "245 BC",
-                    "end": "213 BC"
-                  }
-                }
-              ],
-              "foregroundEvents": [
-                {
-                  "name": "Battle of Sellasia",
-                  "style": "victory",
-                  "timespan": {
-                    "start": "7/222 BC",
-                    "duration": "1d"
-                  }
-                }
-              ]
             },
             {
               "name": "Agis IV",
@@ -2088,6 +1875,91 @@
                 {
                   "name": "Battle of Sellasia",
                   "style": "defeat",
+                  "timespan": {
+                    "start": "7/222 BC",
+                    "duration": "1d"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Syracuse",
+          "people": [
+            {
+              "name": "Dion",
+              "style": "greek",
+              "importance": "minor",
+              "timespan": {
+                "start": "408 BC",
+                "end": "354 BC"
+              },
+              "titles": [
+              ],
+              "foregroundEvents": [
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Achaean League",
+          "backgroundEvents": [
+            {
+              "name": "First War of the Diadochi",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "321 BC",
+                "end": "319 BC"
+              }
+            },
+            {
+              "name": "Second War of the Diadochi",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "318 BC",
+                "end": "316 BC"
+              }
+            },
+            {
+              "name": "Cleomenean War",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "229 BC",
+                "end": "7/222 BC"
+              }
+            },
+            {
+              "name": "Battle of Sellasia",
+              "style": "backgroundBattle",
+              "timespan": {
+                "start": "7/222 BC",
+                "duration": "1d"
+              }
+            }
+          ],
+          "people": [
+            {
+              "name": "Aratus of Sicyon",
+              "style": "greek",
+              "importance": "semimajor",
+              "timespan": {
+                "start": "271 BC",
+                "end": "213 BC"
+              },
+              "titles": [
+                {
+                  "name": "strategos",
+                  "timespan": {
+                    "start": "245 BC",
+                    "end": "213 BC"
+                  }
+                }
+              ],
+              "foregroundEvents": [
+                {
+                  "name": "Battle of Sellasia",
+                  "style": "victory",
                   "timespan": {
                     "start": "7/222 BC",
                     "duration": "1d"
@@ -2309,7 +2181,7 @@
               ]
             },
             {
-              "name": "Alexander III",
+              "name": "Alexander the Great",
               "style": "macedon",
               "importance": "transformational",
               "annotation": "The Great",
@@ -2351,6 +2223,64 @@
                     "duration": "1d"
                   }
                 }
+              ]
+            },
+            {
+              "name": "Eumenes",
+              "style": "greek",
+              "importance": "semimajor",
+              "timespan": {
+                "start": "361 BC",
+                "end": "315 BC"
+              },
+              "titles": [
+              ],
+              "foregroundEvents": [
+                {
+                  "name": "Battle of the Hellespont (321 BC)",
+                  "style": "victory",
+                  "timespan": {
+                    "start": "7/321 BC",
+                    "duration": "1d"
+                  }
+                },
+                {
+                  "name": "Battle of the Orkynia",
+                  "style": "defeat",
+                  "timespan": {
+                    "start": "319 BC",
+                    "duration": "1d"
+                  }
+                },
+                {
+                  "name": "Battle of the River Coprates",
+                  "style": "victory",
+                  "timespan": {
+                    "start": "7/316 BC",
+                    "duration": "1d"
+                  }
+                },
+                {
+                  "name": "Battle of Gabiene",
+                  "style": "defeat",
+                  "timespan": {
+                    "start": "315 BC",
+                    "duration": "1d"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Demetrius I",
+              "style": "greek",
+              "importance": "semimajor",
+              "timespan": {
+                "start": "337 BC",
+                "end": "283 BC"
+              },
+              "titles": [
+              ],
+              "foregroundEvents": [
               ]
             }
           ]
