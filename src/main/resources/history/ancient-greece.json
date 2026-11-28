@@ -2157,6 +2157,26 @@
               ]
             },
             {
+              "name": "Perdiccas",
+              "style": "greek",
+              "importance": "minor",
+              "timespan": {
+                "start": "355 BC",
+                "end": "320 BC"
+              },
+              "titles": [
+                {
+                  "name": "regent",
+                  "timespan": {
+                    "start": "323 BC",
+                    "end": "320 BC"
+                  }
+                }
+              ],
+              "foregroundEvents": [
+              ]
+            },
+            {
               "name": "Demetrius I",
               "style": "greek",
               "importance": "semimajor",
