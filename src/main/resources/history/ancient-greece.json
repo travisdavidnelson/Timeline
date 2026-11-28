@@ -2177,6 +2177,27 @@
               ]
             },
             {
+              "name": "Craterus",
+              "style": "greek",
+              "importance": "petty",
+              "timespan": {
+                "startApproximate": "true",
+                "start": "370 BC",
+                "end": "321 BC"
+              },
+              "titles": [
+                {
+                  "name": "general",
+                  "timespan": {
+                    "start": "334 BC",
+                    "end": "321 BC"
+                  }
+                }
+              ],
+              "foregroundEvents": [
+              ]
+            },
+            {
               "name": "Demetrius I",
               "style": "greek",
               "importance": "semimajor",
