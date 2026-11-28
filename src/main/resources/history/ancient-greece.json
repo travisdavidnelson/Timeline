@@ -2198,6 +2198,26 @@
               ]
             },
             {
+              "name": "Antigonus I",
+              "style": "greek",
+              "importance": "semimajor",
+              "timespan": {
+                "start": "382 BC",
+                "end": "301 BC"
+              },
+              "titles": [
+                {
+                  "name": "king",
+                  "timespan": {
+                    "start": "306 BC",
+                    "end": "301 BC"
+                  }
+                }
+              ],
+              "foregroundEvents": [
+              ]
+            },
+            {
               "name": "Craterus",
               "style": "greek",
               "importance": "petty",
