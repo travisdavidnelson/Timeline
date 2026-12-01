@@ -2067,6 +2067,28 @@
               ]
             },
             {
+              "name": "Olympias&#9792;",
+              "style": "macedon",
+              "importance": "semimajor",
+              "timespan": {
+                "startApproximate": "true",
+                "start": "375 BC",
+                "end": "316 BC"
+              },
+              "titles": [
+                {
+                  "name": "queenConsort",
+                  "timespan": {
+                    "startApproximate": "true",
+                    "start": "357 BC",
+                    "end": "316 BC"
+                  }
+                }
+              ],
+              "foregroundEvents": [
+              ]
+            },
+            {
               "name": "Alexander the Great",
               "style": "macedon",
               "importance": "transformational",
