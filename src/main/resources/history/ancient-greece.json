@@ -2067,6 +2067,48 @@
               ]
             },
             {
+              "name": "Philip III Arrhidaeus",
+              "style": "macedon",
+              "importance": "petty",
+              "timespan": {
+                "startApproximate": "true",
+                "start": "357 BC",
+                "end": "317 BC"
+              },
+              "titles": [
+                {
+                  "name": "king",
+                  "timespan": {
+                    "start": "323 BC",
+                    "end": "317 BC"
+                  }
+                }
+              ],
+              "foregroundEvents": [
+              ]
+            },
+            {
+              "name": "Adea Eurydice&#9792;",
+              "style": "macedon",
+              "importance": "minor",
+              "timespan": {
+                "startApproximate": "true",
+                "start": "337 BC",
+                "end": "317 BC"
+              },
+              "titles": [
+                {
+                  "name": "queenConsort",
+                  "timespan": {
+                    "start": "323 BC",
+                    "end": "317 BC"
+                  }
+                }
+              ],
+              "foregroundEvents": [
+              ]
+            },
+            {
               "name": "Olympias&#9792;",
               "style": "macedon",
               "importance": "semimajor",
