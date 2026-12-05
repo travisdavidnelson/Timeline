@@ -2160,6 +2160,47 @@
               ]
             },
             {
+              "name": "Roxana&#9792;",
+              "style": "bactria",
+              "importance": "petty",
+              "timespan": {
+                "startApproximate": "true",
+                "start": "340 BC",
+                "end": "311 BC"
+              },
+              "titles": [
+                {
+                  "name": "queenConsort",
+                  "timespan": {
+                    "start": "327 BC",
+                    "end": "311 BC"
+                  }
+                }
+              ],
+              "foregroundEvents": [
+              ]
+            },
+            {
+              "name": "Alexander IV",
+              "style": "macedon",
+              "importance": "petty",
+              "timespan": {
+                "start": "323 BC",
+                "end": "311 BC"
+              },
+              "titles": [
+                {
+                  "name": "king",
+                  "timespan": {
+                    "start": "323 BC",
+                    "end": "311 BC"
+                  }
+                }
+              ],
+              "foregroundEvents": [
+              ]
+            },
+            {
               "name": "Eumenes",
               "style": "greek",
               "importance": "semimajor",
