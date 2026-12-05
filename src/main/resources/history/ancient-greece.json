@@ -2295,7 +2295,7 @@
           "people": [
             {
               "name": "Antipater",
-              "style": "greek",
+              "style": "macedon",
               "importance": "semimajor",
               "timespan": {
                 "startApproximate": "true",
@@ -2308,6 +2308,91 @@
                   "timespan": {
                     "start": "321 BC",
                     "end": "319 BC"
+                  }
+                }
+              ],
+              "foregroundEvents": [
+              ]
+            },
+            {
+              "name": "Cassander",
+              "style": "macedon",
+              "importance": "minor",
+              "timespan": {
+                "startApproximate": "true",
+                "start": "355 BC",
+                "end": "297 BC"
+              },
+              "titles": [
+                {
+                  "name": "king",
+                  "timespan": {
+                    "start": "305 BC",
+                    "end": "297 BC"
+                  }
+                }
+              ],
+              "foregroundEvents": [
+              ]
+            },
+            {
+              "name": "Philip IV",
+              "style": "macedon",
+              "importance": "petty",
+              "titles": [
+                {
+                  "name": "king",
+                  "timespan": {
+                    "start": "297 BC",
+                    "duration": "4m"
+                  }
+                }
+              ],
+              "foregroundEvents": [
+              ]
+            },
+            {
+              "name": "Alexander V",
+              "style": "macedon",
+              "importance": "petty",
+              "titles": [
+                {
+                  "name": "king",
+                  "timespan": {
+                    "start": "9/297 BC",
+                    "end": "9/294 BC"
+                  }
+                }
+              ],
+              "foregroundEvents": [
+              ]
+            },
+            {
+              "name": "Antipater I",
+              "style": "macedon",
+              "importance": "petty",
+              "titles": [
+                {
+                  "name": "king",
+                  "timespan": {
+                    "start": "9/297 BC",
+                    "end": "9/294 BC"
+                  }
+                }
+              ],
+              "foregroundEvents": [
+              ]
+            },
+            {
+              "name": "Antipater II Etesias",
+              "style": "macedon",
+              "importance": "petty",
+              "titles": [
+                {
+                  "name": "king",
+                  "timespan": {
+                    "start": "279 BC",
+                    "duration": "45d"
                   }
                 }
               ],
