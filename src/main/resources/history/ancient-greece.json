@@ -849,11 +849,7 @@
   ],
   "dynastyGroups": [
     {
-      "name": "Sparta",
-      "yStart": 0,
-      "backgroundEvents": [
-
-      ],
+      "name": "Classical Greece",
       "dynasties": [
         {
           "name": "Sparta Legelid",
@@ -907,13 +903,7 @@
               ]
             }
           ]
-        }
-      ]
-    },
-    {
-      "name": "Mythical Greece",
-      "yStart": 0,
-      "dynasties": [
+        },
         {
           "name": "Early Greece",
           "people": [
@@ -929,13 +919,7 @@
               }
             }
           ]
-        }
-      ]
-    },
-    {
-      "name": "Classical Greece",
-      "pageBreak": true,
-      "dynasties": [
+        },
         {
           "name": "Athens",
           "backgroundEvents": [
