@@ -2285,7 +2285,14 @@
               ],
               "foregroundEvents": [
               ]
-            },
+            }
+          ]
+        },
+        {
+          "name": "Antipatrid",
+          "backgroundEvents": [
+          ],
+          "people": [
             {
               "name": "Antipater",
               "style": "greek",
@@ -2306,7 +2313,14 @@
               ],
               "foregroundEvents": [
               ]
-            },
+            }
+          ]
+        },
+        {
+          "name": "Antigonid",
+          "backgroundEvents": [
+          ],
+          "people": [
             {
               "name": "Antigonus I",
               "style": "greek",
