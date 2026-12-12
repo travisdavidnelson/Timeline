@@ -2882,6 +2882,11 @@
               "name": "Seleucus I Nicator",
               "importance": "major",
               "style": "seleucid",
+              "timespan": {
+                "startApproximate": "true",
+                "start": "358 BC",
+                "end": "281 BC"
+              },
               "titles": [
                 {
                   "name": "satrap",
@@ -3385,6 +3390,11 @@
               "name": "Ptolemy I Soter",
               "importance": "major",
               "style": "ptolemaicKingdom",
+              "timespan": {
+                "startApproximate": "true",
+                "start": "369 BC",
+                "end": "282 BC"
+              },
               "titles": [
                 {
                   "name": "king",
