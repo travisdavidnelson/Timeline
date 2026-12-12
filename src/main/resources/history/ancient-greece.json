@@ -2378,6 +2378,30 @@
                 "start": "307 BC",
                 "end": "301 BC"
               }
+            },
+            {
+              "name": "Battle of Paraitakene",
+              "style": "backgroundBattle",
+              "timespan": {
+                "start": "317 BC",
+                "duration": "1d"
+              }
+            },
+            {
+              "name": "Battle of Gabiene",
+              "style": "backgroundBattle",
+              "timespan": {
+                "start": "315 BC",
+                "duration": "1d"
+              }
+            },
+            {
+              "name": "Battle of Salamis (306)",
+              "style": "backgroundBattle",
+              "timespan": {
+                "start": "306 BC",
+                "duration": "1m"
+              }
             }
           ],
           "people": [
