@@ -1955,6 +1955,30 @@
               }
             },
             {
+              "name": "Third War of the Diadochi",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "315 BC",
+                "end": "311 BC"
+              }
+            },
+            {
+              "name": "Babylonian War",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "311 BC",
+                "end": "309 BC"
+              }
+            },
+            {
+              "name": "Fourth War of the Diadochi",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "307 BC",
+                "end": "301 BC"
+              }
+            },
+            {
               "name": "Battle of Paraitakene",
               "style": "backgroundBattle",
               "timespan": {
@@ -2322,6 +2346,30 @@
                 "start": "318 BC",
                 "end": "316 BC"
               }
+            },
+            {
+              "name": "Third War of the Diadochi",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "315 BC",
+                "end": "311 BC"
+              }
+            },
+            {
+              "name": "Babylonian War",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "311 BC",
+                "end": "309 BC"
+              }
+            },
+            {
+              "name": "Fourth War of the Diadochi",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "307 BC",
+                "end": "301 BC"
+              }
             }
           ],
           "people": [
@@ -2450,6 +2498,30 @@
               "timespan": {
                 "start": "318 BC",
                 "end": "316 BC"
+              }
+            },
+            {
+              "name": "Third War of the Diadochi",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "315 BC",
+                "end": "311 BC"
+              }
+            },
+            {
+              "name": "Babylonian War",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "311 BC",
+                "end": "309 BC"
+              }
+            },
+            {
+              "name": "Fourth War of the Diadochi",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "307 BC",
+                "end": "301 BC"
               }
             },
             {
