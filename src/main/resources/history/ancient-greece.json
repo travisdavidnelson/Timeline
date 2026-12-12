@@ -2429,11 +2429,12 @@
             {
               "name": "Demetrius I",
               "style": "greek",
-              "importance": "semimajor",
+              "importance": "major",
               "timespan": {
                 "start": "337 BC",
                 "end": "283 BC"
               },
+              "annotation": "The Besieger",
               "titles": [
               ],
               "foregroundEvents": [
