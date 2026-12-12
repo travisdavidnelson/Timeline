@@ -2467,6 +2467,67 @@
               ],
               "foregroundEvents": [
               ]
+            },
+            {
+              "name": "Demetrius III Doson",
+              "style": "greek",
+              "importance": "minor",
+              "timespan": {
+                "start": "263 BC",
+                "end": "221 BC"
+              },
+              "titles": [
+                {
+                  "name": "king",
+                  "timespan": {
+                    "start": "229 BC",
+                    "end": "221 BC"
+                  }
+                }
+              ],
+              "foregroundEvents": [
+              ]
+            },
+            {
+              "name": "Philip V",
+              "style": "greek",
+              "importance": "major",
+              "timespan": {
+                "start": "238 BC",
+                "end": "170 BC"
+              },
+              "titles": [
+                {
+                  "name": "king",
+                  "timespan": {
+                    "start": "221 BC",
+                    "end": "179 BC"
+                  }
+                }
+              ],
+              "foregroundEvents": [
+              ]
+            },
+            {
+              "name": "Perseus",
+              "style": "greek",
+              "importance": "semimajor",
+              "timespan": {
+                "startApproximate": "true",
+                "start": "212 BC",
+                "end": "166 BC"
+              },
+              "titles": [
+                {
+                  "name": "king",
+                  "timespan": {
+                    "start": "179 BC",
+                    "end": "168 BC"
+                  }
+                }
+              ],
+              "foregroundEvents": [
+              ]
             }
           ]
         },
