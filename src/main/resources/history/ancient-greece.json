@@ -1985,6 +1985,14 @@
                 "start": "317 BC",
                 "duration": "1d"
               }
+            },
+            {
+              "name": "Battle of Gabiene",
+              "style": "backgroundBattle",
+              "timespan": {
+                "start": "315 BC",
+                "duration": "1d"
+              }
             }
           ],
           "people": [
@@ -2533,6 +2541,14 @@
               }
             },
             {
+              "name": "Battle of Gabiene",
+              "style": "backgroundBattle",
+              "timespan": {
+                "start": "315 BC",
+                "duration": "1d"
+              }
+            },
+            {
               "name": "Battle of Salamis (306)",
               "style": "backgroundBattle",
               "timespan": {
@@ -2567,6 +2583,14 @@
                     "start": "317 BC",
                     "duration": "1d"
                   }
+                },
+                {
+                  "name": "Battle of Gabiene",
+                  "style": "victory",
+                  "timespan": {
+                    "start": "315 BC",
+                    "duration": "1d"
+                  }
                 }
               ]
             },
@@ -2594,6 +2618,14 @@
                   "style": "backgroundBattle",
                   "timespan": {
                     "start": "317 BC",
+                    "duration": "1d"
+                  }
+                },
+                {
+                  "name": "Battle of Gabiene",
+                  "style": "victory",
+                  "timespan": {
+                    "start": "315 BC",
                     "duration": "1d"
                   }
                 },
