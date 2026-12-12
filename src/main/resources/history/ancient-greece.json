@@ -2203,7 +2203,7 @@
             {
               "name": "Eumenes",
               "style": "greek",
-              "importance": "semimajor",
+              "importance": "minor",
               "timespan": {
                 "start": "361 BC",
                 "end": "315 BC"
