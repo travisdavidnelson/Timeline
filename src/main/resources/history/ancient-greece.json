@@ -2291,6 +2291,22 @@
         {
           "name": "Antipatrid",
           "backgroundEvents": [
+            {
+              "name": "First War of the Diadochi",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "321 BC",
+                "end": "319 BC"
+              }
+            },
+            {
+              "name": "Second War of the Diadochi",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "318 BC",
+                "end": "316 BC"
+              }
+            }
           ],
           "people": [
             {
@@ -2404,6 +2420,22 @@
         {
           "name": "Antigonid",
           "backgroundEvents": [
+            {
+              "name": "First War of the Diadochi",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "321 BC",
+                "end": "319 BC"
+              }
+            },
+            {
+              "name": "Second War of the Diadochi",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "318 BC",
+                "end": "316 BC"
+              }
+            },
             {
               "name": "Battle of Salamis (306)",
               "style": "backgroundBattle",
