@@ -2404,6 +2404,14 @@
         {
           "name": "Antigonid",
           "backgroundEvents": [
+            {
+              "name": "Battle of Salamis (306)",
+              "style": "backgroundBattle",
+              "timespan": {
+                "start": "306 BC",
+                "duration": "1m"
+              }
+            }
           ],
           "people": [
             {
@@ -2436,8 +2444,23 @@
               },
               "annotation": "The Besieger",
               "titles": [
+                {
+                  "name": "king",
+                  "timespan": {
+                    "start": "306 BC",
+                    "end": "288 BC"
+                  }
+                }
               ],
               "foregroundEvents": [
+                {
+                  "name": "Battle of Salamis (306)",
+                  "style": "victory",
+                  "timespan": {
+                    "start": "306 BC",
+                    "duration": "1m"
+                  }
+                }
               ]
             },
             {
