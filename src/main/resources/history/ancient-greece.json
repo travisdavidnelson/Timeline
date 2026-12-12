@@ -1953,6 +1953,14 @@
                 "start": "318 BC",
                 "end": "316 BC"
               }
+            },
+            {
+              "name": "Battle of Paraitakene",
+              "style": "backgroundBattle",
+              "timespan": {
+                "start": "317 BC",
+                "duration": "1d"
+              }
             }
           ],
           "people": [
@@ -2228,6 +2236,14 @@
                   }
                 },
                 {
+                  "name": "Battle of Paraitakene",
+                  "style": "backgroundBattle",
+                  "timespan": {
+                    "start": "317 BC",
+                    "duration": "1d"
+                  }
+                },
+                {
                   "name": "Battle of the River Coprates",
                   "style": "victory",
                   "timespan": {
@@ -2437,6 +2453,14 @@
               }
             },
             {
+              "name": "Battle of Paraitakene",
+              "style": "backgroundBattle",
+              "timespan": {
+                "start": "317 BC",
+                "duration": "1d"
+              }
+            },
+            {
               "name": "Battle of Salamis (306)",
               "style": "backgroundBattle",
               "timespan": {
@@ -2464,6 +2488,14 @@
                 }
               ],
               "foregroundEvents": [
+                {
+                  "name": "Battle of Paraitakene",
+                  "style": "backgroundBattle",
+                  "timespan": {
+                    "start": "317 BC",
+                    "duration": "1d"
+                  }
+                }
               ]
             },
             {
@@ -2485,6 +2517,14 @@
                 }
               ],
               "foregroundEvents": [
+                {
+                  "name": "Battle of Paraitakene",
+                  "style": "backgroundBattle",
+                  "timespan": {
+                    "start": "317 BC",
+                    "duration": "1d"
+                  }
+                },
                 {
                   "name": "Battle of Salamis (306)",
                   "style": "victory",
