@@ -2427,6 +2427,35 @@
               ]
             },
             {
+              "name": "Polyperchon",
+              "style": "macedon",
+              "importance": "minor",
+              "timespan": {
+                "startApproximate": "true",
+                "start": "385 BC",
+                "endApproximate": "true",
+                "end": "300 BC"
+              },
+              "titles": [
+                {
+                  "name": "general",
+                  "timespan": {
+                    "start": "333 BC",
+                    "end": "319 BC"
+                  }
+                },
+                {
+                  "name": "regent",
+                  "timespan": {
+                    "start": "319 BC",
+                    "end": "309 BC"
+                  }
+                }
+              ],
+              "foregroundEvents": [
+              ]
+            },
+            {
               "name": "Cassander",
               "style": "macedon",
               "importance": "minor",
