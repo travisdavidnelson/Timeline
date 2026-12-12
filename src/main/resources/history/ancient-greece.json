@@ -2803,6 +2803,62 @@
               }
             },
             {
+              "name": "First War of the Diadochi",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "321 BC",
+                "end": "319 BC"
+              }
+            },
+            {
+              "name": "Second War of the Diadochi",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "318 BC",
+                "end": "315 BC"
+              }
+            },
+            {
+              "name": "Third War of the Diadochi",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "315 BC",
+                "end": "311 BC"
+              }
+            },
+            {
+              "name": "Babylonian War",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "311 BC",
+                "end": "309 BC"
+              }
+            },
+            {
+              "name": "Fourth War of the Diadochi",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "307 BC",
+                "end": "301 BC"
+              }
+            },
+            {
+              "name": "Battle of Paraitakene",
+              "style": "backgroundBattle",
+              "timespan": {
+                "start": "317 BC",
+                "duration": "1d"
+              }
+            },
+            {
+              "name": "Battle of Gabiene",
+              "style": "backgroundBattle",
+              "timespan": {
+                "start": "315 BC",
+                "duration": "1d"
+              }
+            },
+            {
               "name": "Roman-Seleucid War",
               "timespan": {
                 "start": "192 BC",
@@ -3258,7 +3314,63 @@
         },
         {
           "name": "Ptolemaic Kingdom",
-          "backgroungEvents": [
+          "backgroundEvents": [
+            {
+              "name": "First War of the Diadochi",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "321 BC",
+                "end": "319 BC"
+              }
+            },
+            {
+              "name": "Second War of the Diadochi",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "318 BC",
+                "end": "315 BC"
+              }
+            },
+            {
+              "name": "Third War of the Diadochi",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "315 BC",
+                "end": "311 BC"
+              }
+            },
+            {
+              "name": "Babylonian War",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "311 BC",
+                "end": "309 BC"
+              }
+            },
+            {
+              "name": "Fourth War of the Diadochi",
+              "style": "backgroundWar",
+              "timespan": {
+                "start": "307 BC",
+                "end": "301 BC"
+              }
+            },
+            {
+              "name": "Battle of Paraitakene",
+              "style": "backgroundBattle",
+              "timespan": {
+                "start": "317 BC",
+                "duration": "1d"
+              }
+            },
+            {
+              "name": "Battle of Gabiene",
+              "style": "backgroundBattle",
+              "timespan": {
+                "start": "315 BC",
+                "duration": "1d"
+              }
+            },
             {
               "name": "Battle of Actium",
               "style": "backgroundBattle",
