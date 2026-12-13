@@ -3321,6 +3321,22 @@
           "name": "Ptolemaic Egypt",
           "backgroundEvents": [
             {
+              "name": "Ptolemaic Egypt",
+              "timespan": {
+                "start": "305 BC",
+                "end": "30 BC"
+              },
+              "style": "egyptOldKingdom"
+            },
+            {
+              "name": "Death of Alexander",
+              "style": "backgroundNationalCalamity",
+              "timespan": {
+                "start": "6/323 BC",
+                "duration": "1m"
+              }
+            },
+            {
               "name": "First War of the Diadochi",
               "style": "backgroundWar",
               "timespan": {
