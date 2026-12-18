@@ -1087,13 +1087,11 @@
           "name": "Athens Democracy",
           "backgroundEvents": [
             {
-              "name": "Draconian Constitution",
-              "style": "backgroundConstitutionalSettlement",
+              "name": "Athenian Revolution",
+              "style": "backgroundRevolution",
               "timespan": {
-                "startApproximate": "true",
-                "start": "620 BC",
-                "endApproximate": "true",
-                "end": "625 BC"
+                "start": "508 BC",
+                "end": "507 BC"
               }
             }
           ],
