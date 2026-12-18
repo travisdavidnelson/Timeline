@@ -988,7 +988,7 @@
             {
               "name": "Pisistratus",
               "style": "greek",
-              "importance": "major",
+              "importance": "semimajor",
               "timespan": {
                 "startApproximate": "true",
                 "start": "600 BC",
@@ -1062,11 +1062,28 @@
                   }
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "name": "Athens Democracy",
+          "backgroundEvents": [
+            {
+              "name": "Draconian Constitution",
+              "style": "backgroundConstitutionalSettlement",
+              "timespan": {
+                "startApproximate": "true",
+                "start": "620 BC",
+                "endApproximate": "true",
+                "end": "625 BC"
+              }
+            }
+          ],
+          "people": [
             {
               "name": "Cleisthenes",
               "style": "greek",
-              "importance": "semimajor",
+              "importance": "major",
               "timespan": {
                 "startApproximate": "true",
                 "start": "570 BC",
