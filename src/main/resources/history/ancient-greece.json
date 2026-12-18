@@ -906,6 +906,7 @@
         },
         {
           "name": "Early Greece",
+          "pageBreak": true,
           "people": [
             {
               "name": "Homer?",
@@ -916,6 +917,23 @@
                 "start": "800 BC",
                 "endApproximate": "true",
                 "end": "701 BC"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Greek Cultural",
+          "pageBreak": true,
+          "people": [
+            {
+              "name": "Thales",
+              "style": "greek",
+              "importance": "transformational",
+              "timespan": {
+                "startApproximate": "true",
+                "start": "626 BC",
+                "endApproximate": "true",
+                "end": "545 BC"
               }
             }
           ]
@@ -1878,22 +1896,6 @@
               ],
               "foregroundEvents": [
               ]
-            }
-          ]
-        },
-        {
-          "name": "Greek Cultural",
-          "people": [
-            {
-              "name": "Thales",
-              "style": "greek",
-              "importance": "transformational",
-              "timespan": {
-                "startApproximate": "true",
-                "start": "626 BC",
-                "endApproximate": "true",
-                "end": "545 BC"
-              }
             }
           ]
         }
