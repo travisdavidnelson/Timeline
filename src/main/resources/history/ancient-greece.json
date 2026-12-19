@@ -1093,6 +1093,14 @@
                 "start": "508 BC",
                 "end": "507 BC"
               }
+            },
+            {
+              "name": "Assassination of Ephialtes",
+              "style": "assassination",
+              "timespan": {
+                "start": "461 BC",
+                "duration": "1d"
+              }
             }
           ],
           "people": [
@@ -1308,6 +1316,35 @@
               "titles": [
               ],
               "foregroundEvents": [
+              ]
+            },
+            {
+              "name": "Ephialtes",
+              "style": "greek",
+              "importance": "minor",
+              "timespan": {
+                "startApproximate": "true",
+                "start": "495 BC",
+                "end": "461 BC"
+              },
+              "titles": [
+                {
+                  "name": "strategos",
+                  "timespan": {
+                    "start": "465 BC",
+                    "end": "461 BC"
+                  }
+                }
+              ],
+              "foregroundEvents": [
+                {
+                  "name": "Assassination of Ephialtes",
+                  "style": "assassination",
+                  "timespan": {
+                    "start": "461 BC",
+                    "duration": "1d"
+                  }
+                }
               ]
             },
             {
