@@ -1314,8 +1314,45 @@
                 "end": "450 BC"
               },
               "titles": [
+                {
+                  "name": "strategos",
+                  "timespan": {
+                    "start": "476 BC",
+                    "end": "463 BC"
+                  }
+                },
+                {
+                  "name": "strategos",
+                  "timespan": {
+                    "start": "451 BC",
+                    "end": "450 BC"
+                  }
+                }
               ],
               "foregroundEvents": [
+                {
+                  "name": "Battle of Salamis",
+                  "style": "victory",
+                  "timespan": {
+                    "start": "9/27/480 BC",
+                    "duration": "1d"
+                  }
+                },
+                {
+                  "name": "Battle of Eurymedon",
+                  "style": "victory",
+                  "timespan": {
+                    "start": "469 BC",
+                    "duration": "1d"
+                  }
+                },
+                {
+                  "name": "ostracized",
+                  "timespan": {
+                    "start": "461 BC",
+                    "end": "451 BC"
+                  }
+                }
               ]
             },
             {
@@ -1324,7 +1361,7 @@
               "importance": "minor",
               "timespan": {
                 "startApproximate": "true",
-                "start": "495 BC",
+                "start": "500 BC",
                 "end": "461 BC"
               },
               "titles": [
