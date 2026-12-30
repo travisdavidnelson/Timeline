@@ -27,6 +27,20 @@ class TimelineConfig : TimelineEvent() {
     var approximateYearPersonAdjustment: Int = 0
     var approximateYearTitleAdjustment: Int = 0
 
+    /**
+     * The fade used when startApproximate or endApproximate is true.
+     * A duration string such as "25y". When absent, true keeps the previous fade,
+     * which covers 10% of the drawn bar rather than a fixed length of time.
+     */
+    var approximateDuration: String? = null
+
+    /** The configured default fade, or null when true should keep the previous fade. */
+    fun defaultApproximation(): Approximation.Duration? {
+        val text = approximateDuration ?: return null
+        val days = Approximation.parseDurationDays(text) ?: return null
+        return Approximation.Duration(days, text.trim())
+    }
+
     var importanceHeights: MutableMap<String, Int> = TreeMap()
     var importanceYOffsets: MutableMap<String, Int> = TreeMap()
     var importanceXOffsets: MutableMap<String, Int> = TreeMap()

@@ -12,6 +12,7 @@ internal class DynastyRenderer(
     private val timeline: Timeline,
     private val scale: TimelineScale,
     private val cursor: LayoutCursor,
+    private val fades: ApproximateFades,
 ) {
     private val config = timeline.config
 
@@ -55,27 +56,13 @@ internal class DynastyRenderer(
         val id = cleanForId(person.name!!)
         val reference = "http://en.wikipedia.org/wiki/$id"
         val span = person.getTimespan()!!
-        val adjustment = config.approximateYearPersonAdjustment
-        var x = cursor.lastPersonX
-        val start = span.start
-        if (start != null) {
-            x = scale.xOf(TimelineScale.later(start, timeline.getTimespan()!!.start))
-        }
-        if (span.startApproximate) {
-            x -= scale.widthOf(adjustment * 365)
-        }
-        var duration = span.getDuration(timeline.getTimespan())
-        if (span.startApproximate) {
-            duration += adjustment * 365
-        }
-        if (span.endApproximate) {
-            duration += adjustment * 365
-        }
-        val width = scale.widthOf(duration.toInt())
+        val placed = fades.person(span, cursor.lastPersonX)
+        val x = placed.x
+        val width = placed.width
         output.append("<g><a xlink:href=\"$reference\" target=\"_blank\">")
         val height = config.getHeight(person.importance)!!
         output.append(
-            SvgMarkup.rectangle(id, x, cursor.nextPersonYStart, width, height, styleClass, TimelineScale.maskName(span.startApproximate, span.endApproximate)),
+            SvgMarkup.rectangle(id, x, cursor.nextPersonYStart, width, height, styleClass, placed.mask),
         )
 
         person.yStart = cursor.nextPersonYStart
@@ -84,8 +71,11 @@ internal class DynastyRenderer(
         person.height = height
 
         val xOffset = config.getXOffset(person.importance)!!
+        val solidStart = placed.solidStart
         var textX = x + xOffset
-        if (span.startApproximate) {
+        if (solidStart != null) {
+            textX = solidStart
+        } else if (span.startApproximate) {
             textX += xOffset
         }
         val yOffset = config.getYOffset(person.importance)!!
@@ -118,26 +108,12 @@ internal class DynastyRenderer(
 
     private fun drawTitle(person: Person, title: TimelineEvent, style: String?, output: StringBuilder) {
         val span = title.getTimespan()!!
-        val adjustment = config.approximateYearTitleAdjustment
-        var x = cursor.lastPersonX
-        val start = span.start
-        if (start != null) {
-            x = scale.xOf(TimelineScale.later(start, timeline.getTimespan()!!.start))
-        }
-        if (span.startApproximate) {
-            x -= scale.widthOf(adjustment * 365)
-        }
-        var duration = span.getDuration(timeline.getTimespan())
-        if (span.startApproximate) {
-            duration += adjustment * 365
-        }
-        if (span.endApproximate) {
-            duration += adjustment * 365
-        }
-        val width = scale.widthOf(duration.toInt())
+        val placed = fades.title(span, cursor.lastPersonX)
+        val x = placed.x
+        val width = placed.width
         val height = config.getHeight(person.importance)!!
         output.append("<g>")
-        output.append(SvgMarkup.rectangle(null, x, cursor.nextPersonYStart, width, height, style, TimelineScale.maskName(span.startApproximate, span.endApproximate)))
+        output.append(SvgMarkup.rectangle(null, x, cursor.nextPersonYStart, width, height, style, placed.mask))
         output.append("<title>")
         output.append(title.getAnnotation())
         output.append("</title>")

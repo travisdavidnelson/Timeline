@@ -171,6 +171,7 @@ class ProjectValidator(
 
     private fun checkConfig(config: JsonObject) {
         unknownFields(config, CONFIG_FIELDS, fileName, "config", null)
+        checkDefaultApproximation(config)
         for (mapName in listOf("importanceHeights", "importanceYOffsets", "importanceXOffsets")) {
             val m = config.get(mapName)
             if (m == null || m.isJsonNull) {
@@ -409,6 +410,8 @@ class ProjectValidator(
         if (duration != null && !duration.isJsonNull) {
             durationOk = checkDuration(duration, file, "$path.duration", subject)
         }
+        checkApproximation(span, "startApproximate", file, path, subject)
+        checkApproximation(span, "endApproximate", file, path, subject)
         if (use == SpanUse.TIMELINE) {
             if (start == null) problems.error(file, "$path.start", subject, "the timeline timespan has no readable start")
             if (end == null && !durationOk) problems.error(file, "$path.end", subject, "the timeline timespan has no readable end")
@@ -448,6 +451,42 @@ class ProjectValidator(
             problems.error(file, path, subject, "$field \"$text\" is not a readable date$hint")
         }
         return parsed
+    }
+
+    private fun checkApproximation(span: JsonObject, field: String, file: String, path: String, subject: String?) {
+        val value = span.get(field) ?: return
+        if (value.isJsonNull) return
+        val where = "$path.$field"
+        if (!value.isJsonPrimitive) {
+            problems.error(file, where, subject, "$field must be true, false or a duration string such as \"25y\"")
+            return
+        }
+        val primitive = value.asJsonPrimitive
+        if (primitive.isBoolean) return
+        if (primitive.isNumber) {
+            problems.error(file, where, subject, "$field must be true, false or a duration string such as \"25y\", not a number")
+            return
+        }
+        val text = primitive.asString
+        if (text.trim() == "true" || text.trim() == "false") return
+        val problem = com.tdn.timeline.Approximation.durationProblem(text)
+        if (problem != null) {
+            problems.error(file, where, subject, "$field \"$text\" is not true, false or a duration such as \"25y\": $problem")
+        }
+    }
+
+    private fun checkDefaultApproximation(config: JsonObject) {
+        val value = config.get("approximateDuration") ?: return
+        if (value.isJsonNull) return
+        if (!value.isJsonPrimitive || !value.asJsonPrimitive.isString) {
+            problems.error(fileName, "config.approximateDuration", null, "approximateDuration must be a duration string such as \"25y\"")
+            return
+        }
+        val text = value.asString
+        val problem = com.tdn.timeline.Approximation.durationProblem(text)
+        if (problem != null) {
+            problems.error(fileName, "config.approximateDuration", null, "approximateDuration \"$text\" is not a duration such as \"25y\": $problem")
+        }
     }
 
     private fun checkDuration(value: JsonElement, file: String, path: String, subject: String?): Boolean {
@@ -514,7 +553,7 @@ class ProjectValidator(
             "majorTickHalfLength", "minorTickHalfLength", "tickHalfLength", "dynastyStart",
             "dynastyBackgroundTitleOffset", "dynastyDiff", "lifetimeYDiff", "fontSize", "fateWidth",
             "channelXOffset", "channelYOffset", "approximateYearBackgroundAdjustment",
-            "approximateYearPersonAdjustment", "approximateYearTitleAdjustment",
+            "approximateYearPersonAdjustment", "approximateYearTitleAdjustment", "approximateDuration",
             "importanceHeights", "importanceYOffsets", "importanceXOffsets",
             "majorTickYears", "minorTickYears", "topYearOffset", "bottomYearOffset",
         ) + EVENT_FIELDS

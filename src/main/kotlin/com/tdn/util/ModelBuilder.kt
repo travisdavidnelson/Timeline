@@ -2,12 +2,14 @@ package com.tdn.util
 
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
+import com.tdn.timeline.Approximation
+import com.tdn.timeline.ApproximationAdapter
 import com.tdn.timeline.Timespan
 import com.tdn.timeline.TimespanDeserializer
 import java.io.File
 import java.io.InputStreamReader
 
-/** Reads model objects from JSON, using [TimespanDeserializer] for timespans. */
+/** Reads model objects from JSON, using [TimespanDeserializer] for timespans and [ApproximationAdapter] for approximations. */
 class ModelBuilder<T> {
 
     /**
@@ -25,5 +27,6 @@ class ModelBuilder<T> {
 
     private fun gson(): Gson = GsonBuilder()
         .registerTypeAdapter(Timespan::class.java, TimespanDeserializer())
+        .registerTypeAdapter(Approximation::class.java, ApproximationAdapter())
         .create()
 }

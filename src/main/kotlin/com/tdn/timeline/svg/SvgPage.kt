@@ -10,6 +10,7 @@ internal class SvgPage(
     private val cssContents: String,
     private val width: Int,
     private val height: Int,
+    private val fadeDefinitions: FadeDefinitions,
 ) {
     fun svgObject(): String =
         "<object type=\"image/svg+xml\" data=\"./${timeline.id}.svg\" width=\"${width}px\" height=\"${height}px\">"
@@ -30,6 +31,11 @@ internal class SvgPage(
             append(cssContents)
             append("</style>\n")
             append(" ${gradientDefs()}\n")
+            val extraFades = fadeDefinitions.markup()
+            if (extraFades.isNotEmpty()) {
+                append(extraFades)
+                append("\n")
+            }
             append(backgroundMax)
             append("\n")
             append(backgroundMid)

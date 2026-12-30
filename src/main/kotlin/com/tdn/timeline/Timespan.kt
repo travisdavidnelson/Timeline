@@ -19,9 +19,25 @@ class Timespan {
     @SerializedName("duration")
     var durationDays: Long = 0
 
-    var startApproximate: Boolean = false
+    /** How certain the start is. */
+    var startApproximation: Approximation = Approximation.Exact
 
-    var endApproximate: Boolean = false
+    /** How certain the end is. */
+    var endApproximation: Approximation = Approximation.Exact
+
+    /** Whether the start is approximate. Setting true selects the default approximation. */
+    var startApproximate: Boolean
+        get() = startApproximation.isApproximate
+        set(value) {
+            startApproximation = if (value) Approximation.Default else Approximation.Exact
+        }
+
+    /** Whether the end is approximate. Setting true selects the default approximation. */
+    var endApproximate: Boolean
+        get() = endApproximation.isApproximate
+        set(value) {
+            endApproximation = if (value) Approximation.Default else Approximation.Exact
+        }
 
     /** The end, derived from the start and durationDays if no end was given. */
     fun getEnd(): TimelineInstant? {

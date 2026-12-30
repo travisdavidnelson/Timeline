@@ -46,10 +46,10 @@ class TimespanTest {
     }
 
     @Test
-    fun questionablePresenceOfApproximateFlagCountsEvenWhenFalse() {
+    fun falseApproximateFlagsMeanTheEndsAreExact() {
         val s = span("""{"timespan": {"start": "100", "end": "200", "startApproximate": false, "endApproximate": false}}""")
-        assertTrue(s.startApproximate)
-        assertTrue(s.endApproximate)
+        assertFalse(s.startApproximate)
+        assertFalse(s.endApproximate)
     }
 
     @Test

@@ -3,6 +3,7 @@ package com.tdn.timeline
 import com.google.gson.JsonDeserializationContext
 import com.google.gson.JsonDeserializer
 import com.google.gson.JsonElement
+import com.google.gson.JsonObject
 import com.tdn.timeline.util.TimeUtilities
 import java.lang.reflect.Type
 
@@ -24,14 +25,24 @@ class TimespanDeserializer : JsonDeserializer<Timespan> {
         if (jsonData.has("duration")) {
             result.durationDays = parseDurationInDays(jsonData.get("duration").asString)
         }
-        // Presence alone marks an end as approximate, even when the value is false.
-        result.startApproximate = jsonData.has("startApproximate")
-        result.endApproximate = jsonData.has("endApproximate")
+        result.startApproximation = approximation(jsonData, "startApproximate", context)
+        result.endApproximation = approximation(jsonData, "endApproximate", context)
         if (result.start == null && result.getEnd() == null && result.getDuration() > 0) {
-            result.startApproximate = true
-            result.endApproximate = true
+            // A duration with no dates is wholly uncertain unless an end is explicitly specified.
+            if (!jsonData.has("startApproximate") || jsonData.get("startApproximate").isJsonNull) {
+                result.startApproximation = Approximation.Default
+            }
+            if (!jsonData.has("endApproximate") || jsonData.get("endApproximate").isJsonNull) {
+                result.endApproximation = Approximation.Default
+            }
         }
         return result
+    }
+
+    private fun approximation(jsonData: JsonObject, field: String, context: JsonDeserializationContext): Approximation {
+        val value = jsonData.get(field) ?: return Approximation.Exact
+        if (value.isJsonNull) return Approximation.Exact
+        return context.deserialize(value, Approximation::class.java)
     }
 
     private fun parseDurationInDays(duration: String): Long {

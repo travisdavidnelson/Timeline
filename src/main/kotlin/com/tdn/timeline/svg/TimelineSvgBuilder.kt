@@ -27,6 +27,7 @@ class TimelineSvgBuilder(
     private val dynasties: DynastyRenderer
     private val backgroundEvents: BackgroundEventRenderer
     private val page: SvgPage
+    private val fadeDefinitions = FadeDefinitions()
     private val timelineYPositions = ArrayList<Int>()
     private var svg: String? = null
 
@@ -39,9 +40,10 @@ class TimelineSvgBuilder(
         println("Width is $width pixels")
         println("Timeline height is $height pixels")
         cursor.dynastyStart = config.yTimelineStart + config.dynastyStart
-        dynasties = DynastyRenderer(timeline, scale, cursor)
-        backgroundEvents = BackgroundEventRenderer(timeline, scale, cursor)
-        page = SvgPage(timeline, cssContents, width, height)
+        val fades = ApproximateFades(config, scale, timespan, fadeDefinitions)
+        dynasties = DynastyRenderer(timeline, scale, cursor, fades)
+        backgroundEvents = BackgroundEventRenderer(cursor, fades)
+        page = SvgPage(timeline, cssContents, width, height, fadeDefinitions)
     }
 
     fun toHTML(): String = page.html()
