@@ -4,16 +4,18 @@ import com.tdn.timeline.History
 import com.tdn.timeline.Timeline
 import com.tdn.timeline.TimelineEvent
 import com.tdn.timeline.util.TimelineInstant
-import com.tdn.util.ModelBuilder
 import java.util.Locale
 
 /**
  * Draws a [Timeline] as SVG, and wraps it in an HTML page.
  *
- * History for each channel is read from classpath resources under `history/`.
- * An error while drawing a channel is printed and the rest of that channel is skipped.
+ * History for each channel comes from the files loaded during validation.
  */
-class TimelineSvgBuilder(private val timeline: Timeline, cssContents: String) {
+class TimelineSvgBuilder(
+    private val timeline: Timeline,
+    cssContents: String,
+    private val histories: Map<String, History>,
+) {
 
     private val config = timeline.config
     private val minDisplayInstant: TimelineInstant
@@ -57,16 +59,17 @@ class TimelineSvgBuilder(private val timeline: Timeline, cssContents: String) {
         timelineYPositions.add(config.yTimelineStart)
         var channelStart = config.yTimelineStart + config.dynastyStart
         for (channel in timeline.channels) {
-            try {
+            run {
                 println("  adding channel $channel")
                 val channelBackgroundEvents = ArrayList<TimelineEvent>()
-                for (resource in channel.resources!!.split(",")) {
+                for (resource in (channel.resources ?: "").split(",")) {
                     println("  processing resource $resource")
-                    val history = ModelBuilder<History>().deserialize(History::class.java, "history/$resource.json")
+                    val history = histories[resource.trim()]
+                        ?: throw IllegalStateException("History $resource was not loaded; validation should have reported it")
                     println("  adding history $history")
 
                     timelineLines.append(horizontalLine(channelStart))
-                    drawHistory(history!!, channelStart, foreground, backgroundMin)
+                    drawHistory(history, channelStart, foreground, backgroundMin)
                     collectChannelBackgroundEvents(history, channelBackgroundEvents, backgroundMin)
                 }
 
@@ -80,9 +83,6 @@ class TimelineSvgBuilder(private val timeline: Timeline, cssContents: String) {
                 channelStart = cursor.maxLifetimeYEnd + config.dynastyDiff
                 timelineYPositions.add(channelStart)
                 cursor.channelCount++
-            } catch (e: Exception) {
-                System.err.println("Caught exception processing channel $channel")
-                e.printStackTrace()
             }
         }
 

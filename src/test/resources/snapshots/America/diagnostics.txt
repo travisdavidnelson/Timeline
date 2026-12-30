@@ -1,3 +1,0 @@
-=== America.json ===
-java.lang.NullPointerException
-  at com.tdn.timeline.svg.TimelineSvgBuilder.<init>

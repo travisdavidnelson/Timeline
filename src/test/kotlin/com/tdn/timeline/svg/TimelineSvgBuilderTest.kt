@@ -9,6 +9,7 @@ import com.tdn.util.ModelBuilder
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -71,12 +72,17 @@ class TimelineSvgBuilderTest {
         }
     """
 
+    /** The test history, under the resource name used by the test timelines. */
+    private val histories: Map<String, com.tdn.timeline.History> by lazy {
+        mapOf("test-history" to ModelBuilder<com.tdn.timeline.History>().deserialize(com.tdn.timeline.History::class.java, "history/test-history.json")!!)
+    }
+
     private fun timeline(body: String): Timeline =
         ModelBuilder<Timeline>().fromString(Timeline::class.java, "{" + config + ", " + body + "}")!!.also { it.id = "T" }
 
     private fun svg(timeline: Timeline): String {
         var result = ""
-        captureOutput { result = TimelineSvgBuilder(timeline, "css").toSVG() }
+        captureOutput { result = TimelineSvgBuilder(timeline, "css", histories).toSVG() }
         return result
     }
 
@@ -109,7 +115,7 @@ class TimelineSvgBuilderTest {
 
     @Test
     fun svgIsBuiltOnceAndReused() {
-        val builder = TimelineSvgBuilder(timeline(""""timespan": {"start": "1", "end": "2"}"""), "css")
+        val builder = TimelineSvgBuilder(timeline(""""timespan": {"start": "1", "end": "2"}"""), "css", histories)
         lateinit var first: String
         lateinit var second: String
         captureOutput {
@@ -121,7 +127,7 @@ class TimelineSvgBuilderTest {
 
     @Test
     fun htmlReferencesTheSvgFile() {
-        val builder = TimelineSvgBuilder(timeline(""""name": "Small", "timespan": {"start": "1", "end": "2"}"""), "css")
+        val builder = TimelineSvgBuilder(timeline(""""name": "Small", "timespan": {"start": "1", "end": "2"}"""), "css", histories)
         lateinit var html: String
         captureOutput { html = builder.toHTML() }
         assertTrue(html.startsWith("<!DOCTYPE html PUBLIC "))
@@ -152,12 +158,10 @@ class TimelineSvgBuilderTest {
     }
 
     @Test
-    fun missingHistoryResourceSkipsTheRestOfTheChannel() {
+    fun missingHistoryResourceIsAnUnexpectedErrorWhenValidationIsBypassed() {
+        // Validation reports a missing history file before drawing; drawing no longer skips channels.
         val t = timeline(""""timespan": {"start": "50 BC", "end": "50"}, "channels": [{"name": "Missing", "resources": "no-such-history"}]""")
-        lateinit var result: String
-        val output = captureOutput { result = TimelineSvgBuilder(t, "css").toSVG() }
-        assertTrue(output.err.contains("Caught exception processing channel Missing no-such-history"))
-        assertFalse(result.contains(">MISSING</text>"))
+        assertThrows(IllegalStateException::class.java) { captureOutput { TimelineSvgBuilder(t, "css", histories).toSVG() } }
     }
 
     @Test

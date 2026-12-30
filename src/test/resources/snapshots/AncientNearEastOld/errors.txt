@@ -1,0 +1,7 @@
+WARNING history/ancient-egypt.json: dynastyGroups[13].dynasties[1].people[2].titles[0].timespan (king): the end (380 BC) is before the start (379 BC)
+WARNING history/ancient-egypt.json: dynastyGroups[14].backgroungEvents (Ptolemaic Kingdom): unknown field "backgroungEvents" is ignored
+WARNING history/ancient-egypt.json: dynastyGroups[14] (Ptolemaic Kingdom): the dynasty group has no dynasties, so nothing is drawn for it
+WARNING history/seleucid-empire.json: dynastyGroups[0] (Seleucid Empire): the dynasty group has no dynasties, so nothing is drawn for it
+WARNING history/ancient-persia.json: dynastyGroups[0].dynasties[2].people[3].titles[0].timespan (kingOfKings): the end (425 BC) is before the start (424 BC)
+ERROR history/ancient-armenia.json (Assyria / Armenia): the history file is missing (named by channel resource "ancient-armenia")
+FAILED timeline AncientNearEast: 1 error, 5 warnings; no output written

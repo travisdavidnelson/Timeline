@@ -50,7 +50,7 @@ class TimelineSnapshotTest(private val project: String) {
 
         val generated = sortedMapOf<String, ByteArray>()
         val diagnostics = StringBuilder()
-        val logs = StringBuilder()
+        val logs = GenerationLog()
 
         val previousLocale = Locale.getDefault()
         val previousDisplayLocale = Locale.getDefault(Locale.Category.DISPLAY)
@@ -64,7 +64,7 @@ class TimelineSnapshotTest(private val project: String) {
                 assertTrue("No JSON input found for " + project, inputs.isNotEmpty())
                 for (input in inputs) {
                     val log = generate(projectCopy, input, temporaryFolder.root.toPath())
-                    logs.append(log.fullLog())
+                    logs.appendLog(log.fullLog()); logs.succeeded = logs.succeeded && log.succeeded
                     if (log.diagnostics.isNotEmpty()) {
                         diagnostics.append("=== ").append(input.fileName).append(" ===\n")
                         diagnostics.append(log.diagnostics)
@@ -92,7 +92,7 @@ class TimelineSnapshotTest(private val project: String) {
             }
         }
 
-        if (project != INCOMPLETE_PROJECT) {
+        if (logs.succeeded) {
             val required = sortedSetOf<String>()
             for (input in files(projectCopy, ".json")) {
                 val name = input.fileName.toString()
@@ -102,15 +102,18 @@ class TimelineSnapshotTest(private val project: String) {
                 required.add(id + ".svg")
             }
             if (generated.keys != required) {
-                saveOutputs(actualDirectory, generated, logs.toString())
+                saveOutputs(actualDirectory, generated, logs.text())
                 fail(project + ": generated files differ. Expected " + required + ", found " + generated.keys + ".\n" + diagnostics)
             }
         }
 
-        if (diagnostics.isNotEmpty()) {
+        if (!logs.succeeded) {
+            // A project with errors writes no output; its snapshot is the readable problem report.
+            generated[ERRORS] = problemReport(logs.text()).toByteArray(StandardCharsets.UTF_8)
+        } else if (diagnostics.isNotEmpty()) {
             generated[DIAGNOSTICS] = diagnostics.toString().toByteArray(StandardCharsets.UTF_8)
         }
-        saveOutputs(actualDirectory, generated, logs.toString())
+        saveOutputs(actualDirectory, generated, logs.text())
 
         if (update) {
             Files.createDirectories(snapshotDirectory)
@@ -165,6 +168,7 @@ class TimelineSnapshotTest(private val project: String) {
         }
     }
 
+
     companion object {
         private val SOURCE: Path = Paths.get("src", "main", "resources")
         private val SNAPSHOTS: Path = Paths.get("src", "test", "resources", "snapshots")
@@ -173,6 +177,7 @@ class TimelineSnapshotTest(private val project: String) {
         private const val UPDATE_COMMAND =
             "mvn test -Dtest=TimelineSnapshotTest -Dtimeline.snapshots.update=true"
         private const val DIAGNOSTICS = "diagnostics.txt"
+        private const val ERRORS = "errors.txt"
         private const val INCOMPLETE_PROJECT = "America"
         private val PROJECTS = listOf("AncientNearEast", "AncientNearEastOld", "RomanEmpire", "WorldHistory", "YearZero")
         private val FIXED_CLOCK: Clock = Clock.fixed(Instant.parse("2026-12-30T12:00:00Z"), ZoneOffset.UTC)
@@ -220,11 +225,8 @@ class TimelineSnapshotTest(private val project: String) {
                     System.setOut(capturedOut)
                     System.setErr(capturedErr)
                     try {
-                        val timeline = TimelineBuilder(projectDirectory.toFile(), input.toFile()).generateTimeline()
-                        assertNotNull(
-                            "TimelineBuilder returned no timeline for " + input.fileName + "\n" + log.fullLog(),
-                            timeline,
-                        )
+                        val result = TimelineBuilder(projectDirectory.toFile(), input.toFile()).generateTimeline()
+                        log.succeeded = log.succeeded && result.succeeded
                     } finally {
                         capturedOut.flush()
                         capturedErr.flush()
@@ -293,6 +295,14 @@ class TimelineSnapshotTest(private val project: String) {
             failures.add(message)
         }
 
+        /** The ERROR, WARNING and FAILED lines of a generation log, in the order they were printed. */
+        private fun problemReport(logs: String): String {
+            val lines = logs.split("\n").filter {
+                it.startsWith("ERROR ") || it.startsWith("WARNING ") || it.startsWith("FAILED ")
+            }
+            return lines.joinToString("") { it + "\n" }
+        }
+
         /** Splits text into lines while retaining line endings, so the comparison remains exact. */
         private fun lines(text: String): List<String> {
             val result = ArrayList<String>()
@@ -321,7 +331,7 @@ class TimelineSnapshotTest(private val project: String) {
         }
 
         private fun isSnapshotName(name: String): Boolean =
-            name.endsWith(".svg") || name.endsWith(".html") || name == DIAGNOSTICS
+            name.endsWith(".svg") || name.endsWith(".html") || name == DIAGNOSTICS || name == ERRORS
 
         private fun files(directory: Path, vararg extensions: String): List<Path> =
             list(directory)
@@ -334,9 +344,14 @@ class TimelineSnapshotTest(private val project: String) {
 
     /** Collects console output and summarizes errors, including those the generator catches. */
     private class GenerationLog {
+        fun appendLog(text: String) { logText.append(text) }
+        fun text(): String = logText.toString()
+
         private val stdout = StringBuilder()
         private val stderr = StringBuilder()
         val diagnostics = StringBuilder()
+        var succeeded = true
+        private val logText = StringBuilder()
         private var channel: String? = null
         private var resource: String? = null
         private var dynasty: String? = null

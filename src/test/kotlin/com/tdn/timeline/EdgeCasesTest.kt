@@ -29,15 +29,15 @@ class EdgeCasesTest {
 
     @Test
     fun generatingTwiceReusesTheExistingOutputFolder() {
-        val project = folder.newFolder("YearZero")
-        val source = File("src/main/resources/YearZero")
-        for (name in listOf("YearZero.json", "YearZero.css")) {
+        val project = folder.newFolder("AncientNearEast")
+        val source = File("src/main/resources/AncientNearEast")
+        for (name in listOf("AncientNearEast.json", "AncientNearEast.css")) {
             Files.copy(File(source, name).toPath(), File(project, name).toPath())
         }
-        val input = File(project, "YearZero.json")
+        val input = File(project, "AncientNearEast.json")
         captureOutput { TimelineBuilder(project, input).generateTimeline() }
-        val first = File(project, "output/YearZero.svg").readText()
+        val first = File(project, "output/AncientNearEast.svg").readText()
         captureOutput { TimelineBuilder(project, input).generateTimeline() }
-        assertEquals(first, File(project, "output/YearZero.svg").readText())
+        assertEquals(first, File(project, "output/AncientNearEast.svg").readText())
     }
 }

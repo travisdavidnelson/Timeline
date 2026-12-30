@@ -1,45 +1,91 @@
 package com.tdn.timeline
 
 import java.io.File
+import kotlin.system.exitProcess
 
 /**
- * Command-line entry point: `timeline.sh <project root> [project ...]`.
+ * Command-line entry point: timeline.sh <project root> [project ...].
  *
- * Without project names, every folder in the project root is generated.
+ * Without project names, every folder in the project root is generated, except the
+ * shared history folder. Exit codes: 0 when every project succeeded, 1 when any
+ * project failed, 2 for wrong usage or a bad root path.
  */
 object TimelineCommand {
 
+    const val EXIT_OK = 0
+    const val EXIT_FAILED = 1
+    const val EXIT_USAGE = 2
+
+    private const val HISTORY_FOLDER = "history"
+
     @JvmStatic
     fun main(args: Array<String>) {
+        exitProcess(run(args))
+    }
+
+    /** Runs the command and returns the exit code, without ending the JVM. */
+    fun run(args: Array<String>): Int {
         if (args.isEmpty()) {
             System.err.println("Usage: java -jar ./target/timeline-0.0.1-SNAPSHOT.jar /path/to/root/ TimelineFolder*")
-            return
+            return EXIT_USAGE
         }
         val rootPath = args[0]
         val root = File(rootPath)
         if (!root.exists()) {
             System.err.println("Root path does not exist $rootPath")
-            return
+            return EXIT_USAGE
         }
         if (!root.isDirectory) {
             System.err.println("Root path is not a directory $rootPath")
-            return
+            return EXIT_USAGE
         }
         val projects = if (args.size > 1) {
-            args.copyOfRange(1, args.size)
+            args.copyOfRange(1, args.size).toList()
         } else {
-            root.list { dir, name -> File(dir, name).isDirectory }!!
+            (root.listFiles() ?: emptyArray())
+                .filter { it.isDirectory && it.name != HISTORY_FOLDER }
+                .map { it.name }
+                .sorted()
         }
-        println("Found projects ${projects.asList()}")
+        println("Found projects $projects")
+
+        var succeeded = 0
+        var failed = 0
+        var errorCount = 0
+        var warningCount = 0
+        val summaries = ArrayList<String>()
         for (project in projects) {
             println("Found project folder $project")
             val projectFolder = File(root, project)
-            val dataFiles = projectFolder.listFiles { _, name -> name.endsWith(".json") }!!
-            println("Found dataFiles ${dataFiles.map { it.absolutePath }}")
+            if (!projectFolder.isDirectory) {
+                System.err.println("ERROR unknown project $project: $projectFolder is not a folder")
+                failed++
+                summaries.add("$project: FAILED, unknown project")
+                continue
+            }
+            val dataFiles = (projectFolder.listFiles { _, name -> name.endsWith(".json") } ?: emptyArray()).sortedBy { it.name }
+            println("Found dataFiles " + dataFiles.map { it.absolutePath })
+            if (dataFiles.isEmpty()) {
+                System.err.println("ERROR project $project: no .json timeline file in $projectFolder")
+                failed++
+                summaries.add("$project: FAILED, no timeline file")
+                continue
+            }
             for (dataFile in dataFiles) {
-                val timeline = TimelineBuilder(projectFolder, dataFile).generateTimeline()
-                println(timeline)
+                val result = TimelineBuilder(projectFolder, dataFile).generateTimeline()
+                errorCount += result.errors.size + if (result.failure != null) 1 else 0
+                warningCount += result.warnings.size
+                if (result.succeeded) succeeded++ else failed++
+                val status = if (result.succeeded) "OK" else "FAILED"
+                summaries.add("$project/" + dataFile.name + ": $status, " + count(result.errors.size, "error") + ", " + count(result.warnings.size, "warning"))
             }
         }
+        println()
+        println("Summary:")
+        for (line in summaries) println("  $line")
+        println("$succeeded succeeded, $failed failed, " + count(errorCount, "error") + ", " + count(warningCount, "warning"))
+        return if (failed > 0) EXIT_FAILED else EXIT_OK
     }
+
+    private fun count(n: Int, word: String): String = n.toString() + " " + word + if (n == 1) "" else "s"
 }

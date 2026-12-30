@@ -1,0 +1,3 @@
+ERROR history/ancient-rome-cultural.json (Cultural): the history file is missing (named by channel resource "ancient-rome-cultural")
+ERROR RomanEmpire.json: config: importance "petty" is not configured: config.importanceHeights, config.importanceYOffsets and config.importanceXOffsets have no entry for it; 40 people use it, for example Quintus Caecilius Metellus Numidicus (history/ancient-rome.json), Metellus Pius (history/ancient-rome.json), Gaius Mamilius (history/ancient-rome.json), ...
+FAILED timeline RomanEmpire: 2 errors, 0 warnings; no output written

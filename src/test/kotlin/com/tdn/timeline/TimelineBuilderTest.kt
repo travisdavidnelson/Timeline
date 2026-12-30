@@ -29,7 +29,7 @@ class TimelineBuilderTest {
 
     private fun copyRoot(): Path {
         val root = folder.newFolder("root").toPath()
-        for (name in listOf("YearZero", "RomanEmpire")) {
+        for (name in listOf("AncientNearEast", "RomanEmpire")) {
             val project = copyProject(name)
             Files.move(project, root.resolve(name))
         }
@@ -38,54 +38,56 @@ class TimelineBuilderTest {
 
     @Test
     fun generatesCssHtmlAndSvg() {
-        val project = copyProject("YearZero")
-        var timeline: Timeline? = null
-        val output = captureOutput { timeline = TimelineBuilder(project.toFile(), project.resolve("YearZero.json").toFile()).generateTimeline() }
-        assertEquals("Year Zero", timeline!!.name)
-        assertEquals("YearZero", timeline!!.id)
+        val project = copyProject("AncientNearEast")
+        var timeline: GenerationResult? = null
+        val output = captureOutput { timeline = TimelineBuilder(project.toFile(), project.resolve("AncientNearEast.json").toFile()).generateTimeline() }
+        assertEquals("World History", timeline!!.timeline!!.name)
+        assertEquals("AncientNearEast", timeline!!.timeline!!.id)
         for (extension in listOf("css", "html", "svg")) {
-            assertTrue(Files.exists(project.resolve("output/YearZero." + extension)))
+            assertTrue(Files.exists(project.resolve("output/AncientNearEast." + extension)))
         }
-        assertTrue(output.out.contains("Done generating timeline YearZero"))
-        assertTrue(output.out.contains("Generating timeline {} from {}YearZero from "))
+        assertTrue(output.out.contains("Done generating timeline AncientNearEast"))
+        assertTrue(output.out.contains("Generating timeline AncientNearEast from "))
     }
 
     @Test
     fun missingCssIsCaughtAndReported() {
-        val project = copyProject("YearZero")
-        Files.delete(project.resolve("YearZero.css"))
-        var timeline: Timeline? = null
-        val output = captureOutput { timeline = TimelineBuilder(project.toFile(), project.resolve("YearZero.json").toFile()).generateTimeline() }
-        assertNotNull(timeline)
-        assertTrue(output.err.contains("FileNotFoundException"))
+        val project = copyProject("AncientNearEast")
+        Files.delete(project.resolve("AncientNearEast.css"))
+        var timeline: GenerationResult? = null
+        val output = captureOutput { timeline = TimelineBuilder(project.toFile(), project.resolve("AncientNearEast.json").toFile()).generateTimeline() }
+        assertFalse(timeline!!.succeeded)
+        assertTrue(output.err.contains("the CSS file for this timeline is missing"))
         assertFalse(Files.exists(project.resolve("output")))
     }
 
     @Test
-    fun questionableEmptyProjectIsCaughtAndStillReturnsTheTimeline() {
+    fun questionableEmptyProjectIsReportedAndWritesNothing() {
         val project = copyProject("America")
-        var timeline: Timeline? = null
+        var timeline: GenerationResult? = null
         val output = captureOutput { timeline = TimelineBuilder(project.toFile(), project.resolve("America.json").toFile()).generateTimeline() }
-        assertNotNull(timeline)
-        assertTrue(output.err.contains("NullPointerException"))
+        assertFalse(timeline!!.succeeded)
+        assertTrue(output.err.contains("America.json: the timeline file is empty"))
+        assertFalse(output.err.contains("NullPointerException"))
     }
 
     @Test
     fun nullJsonReturnsNull() {
         val project = folder.newFolder("Null").toPath()
         Files.writeString(project.resolve("Null.json"), "null")
-        var timeline: Timeline? = Timeline()
+        var timeline: GenerationResult? = null
         val output = captureOutput { timeline = TimelineBuilder(project.toFile(), project.resolve("Null.json").toFile()).generateTimeline() }
-        assertNull(timeline)
-        assertTrue(output.err.contains("Parsed Timeline for input file"))
+        assertNull(timeline!!.timeline)
+        assertFalse(timeline!!.succeeded)
+        assertTrue(output.err.contains("Null.json: the file contains only null"))
     }
 
     @Test
     fun commandLineGeneratesNamedProjects() {
         val root = copyRoot()
-        val output = captureOutput { TimelineCommand.main(arrayOf(root.toString(), "YearZero")) }
-        assertTrue(output.out.contains("Found projects [YearZero]"))
-        assertTrue(Files.exists(root.resolve("YearZero/output/YearZero.svg")))
+        val output = captureOutput { TimelineCommand.run(arrayOf(root.toString(), "AncientNearEast")) }
+        assertTrue(output.out.contains("Found projects [AncientNearEast]"))
+        assertTrue(Files.exists(root.resolve("AncientNearEast/output/AncientNearEast.svg")))
         assertFalse(Files.exists(root.resolve("RomanEmpire/output")))
     }
 
@@ -93,35 +95,37 @@ class TimelineBuilderTest {
     fun commandLineWithoutProjectsGeneratesEveryFolder() {
         val root = copyRoot()
         Files.writeString(root.resolve("readme.txt"), "not a project")
-        val output = captureOutput { TimelineCommand.main(arrayOf(root.toString())) }
-        assertTrue(output.out.contains("Found project folder YearZero"))
-        assertTrue(Files.exists(root.resolve("YearZero/output/YearZero.html")))
-        assertTrue(Files.exists(root.resolve("RomanEmpire/output/RomanEmpire.html")))
+        val output = captureOutput { TimelineCommand.run(arrayOf(root.toString())) }
+        assertTrue(output.out.contains("Found project folder AncientNearEast"))
+        assertTrue(Files.exists(root.resolve("AncientNearEast/output/AncientNearEast.html")))
+        // RomanEmpire now fails validation, so it writes nothing; the run still covers every folder.
+        assertTrue(output.out.contains("Found project folder RomanEmpire"))
+        assertTrue(output.out.contains("RomanEmpire/RomanEmpire.json: FAILED"))
     }
 
     @Test
     fun commandLineReportsUsageAndBadRoots() {
-        val usage = captureOutput { TimelineCommand.main(arrayOf()) }
+        val usage = captureOutput { TimelineCommand.run(arrayOf()) }
         assertTrue(usage.err.startsWith("Usage: java -jar"))
 
         val missing = folder.root.resolve("missing").toString()
-        val missingOutput = captureOutput { TimelineCommand.main(arrayOf(missing)) }
+        val missingOutput = captureOutput { TimelineCommand.run(arrayOf(missing)) }
         assertEquals("Root path does not exist " + missing + "\n", missingOutput.err)
 
         val file = folder.newFile("file.txt").absolutePath
-        val fileOutput = captureOutput { TimelineCommand.main(arrayOf(file)) }
+        val fileOutput = captureOutput { TimelineCommand.run(arrayOf(file)) }
         assertEquals("Root path is not a directory " + file + "\n", fileOutput.err)
     }
 
     @Test
     fun timelineIdUsesTheFileNameBeforeTheFirstDot() {
-        val project = copyProject("YearZero")
-        val dotted = project.resolve("YearZero.v2.json")
-        Files.copy(project.resolve("YearZero.json"), dotted)
-        Files.copy(project.resolve("YearZero.css"), project.resolve("YearZero.css"))
-        var timeline: Timeline? = null
+        val project = copyProject("AncientNearEast")
+        val dotted = project.resolve("AncientNearEast.v2.json")
+        Files.copy(project.resolve("AncientNearEast.json"), dotted)
+        Files.copy(project.resolve("AncientNearEast.css"), project.resolve("AncientNearEast.css"))
+        var timeline: GenerationResult? = null
         captureOutput { timeline = TimelineBuilder(project.toFile(), dotted.toFile()).generateTimeline() }
-        assertEquals("YearZero", timeline!!.id)
-        assertTrue(File(project.toFile(), "output/YearZero.svg").exists())
+        assertEquals("AncientNearEast", timeline!!.timeline!!.id)
+        assertTrue(File(project.toFile(), "output/AncientNearEast.svg").exists())
     }
 }

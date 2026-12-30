@@ -1,64 +1,115 @@
 package com.tdn.timeline
 
 import com.tdn.timeline.svg.TimelineSvgBuilder
-import com.tdn.util.FileUtilities
-import com.tdn.util.ModelBuilder
+import com.tdn.timeline.validation.Problem
+import com.tdn.timeline.validation.ProjectValidator
+import com.tdn.timeline.validation.Severity
 import java.io.File
-import java.io.FileWriter
+import java.io.IOException
+import java.nio.file.AtomicMoveNotSupportedException
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 
-/** Generates the CSS, HTML and SVG output for one timeline file. */
+/** The outcome of generating one timeline file. */
+class GenerationResult(
+    val project: String,
+    val problems: List<Problem>,
+    /** The timeline that was read, or null if the file could not be read. */
+    val timeline: Timeline?,
+    /** True if the output files were written. */
+    val written: Boolean,
+    /** An unexpected program error, kept with its stack trace. */
+    val failure: Throwable? = null,
+) {
+    val errors: List<Problem> get() = problems.filter { it.severity == Severity.ERROR }
+    val warnings: List<Problem> get() = problems.filter { it.severity == Severity.WARNING }
+    val succeeded: Boolean get() = written && failure == null
+}
+
+/**
+ * Generates the CSS, HTML and SVG output for one timeline file.
+ *
+ * The project is validated first. If there are any errors, nothing is written and existing
+ * output files are left as they are. Otherwise all three outputs are built in memory and
+ * then written, each through a temporary file that replaces the old one in one step.
+ */
 class TimelineBuilder(private val projectRoot: File, private val inputFile: File) {
 
     private val id: String = timelineId(inputFile)
 
-    /**
-     * Generates the output files and returns the timeline that was read.
-     * Errors are printed and the timeline read so far is returned, which may be null.
-     */
-    fun generateTimeline(): Timeline? {
+    fun generateTimeline(): GenerationResult {
         val startTime = System.currentTimeMillis()
-        println("Generating timeline {} from {}$id from $inputFile")
-        var timeline: Timeline? = null
-        try {
-            timeline = ModelBuilder<Timeline>().deserialize(Timeline::class.java, inputFile)
-            if (timeline != null) {
-                timeline.id = id
-                println(timeline)
-                val cssContents = FileUtilities.getFileContents(File(projectRoot, "$id.css"))
-                val svgBuilder = TimelineSvgBuilder(timeline, cssContents)
-                val outputFolder = File(projectRoot, "output")
-                if (!outputFolder.exists()) {
-                    outputFolder.mkdirs()
-                }
-                // Java evaluates the content argument after printing "Writing ...", so the SVG is drawn
-                // after its message is printed. Keep that order.
-                val cssFile = File(outputFolder, "$id.css")
-                println("Writing CSS file $cssFile")
-                write(cssFile, cssContents)
-                val htmlFile = File(outputFolder, "$id.html")
-                println("Writing HTML file $htmlFile")
-                write(htmlFile, svgBuilder.toHTML())
-                val svgFile = File(outputFolder, "$id.svg")
-                println("Writing SVG file $svgFile")
-                write(svgFile, svgBuilder.toSVG())
-            } else {
-                System.err.println("Parsed Timeline for input file ${inputFile.absolutePath} is null.")
-            }
-            println("Done generating timeline $id")
+        println("Generating timeline $id from $inputFile")
+        val result = try {
+            generate()
         } catch (e: Exception) {
-            e.printStackTrace()
+            GenerationResult(id, emptyList(), null, false, e)
         }
+        report(result)
         println("Time elapsed: ${(System.currentTimeMillis() - startTime) / 1000.0} seconds")
-        return timeline
+        return result
     }
 
-    private fun write(file: File, contents: String) {
-        FileWriter(file).use { it.append(contents) }
+    private fun generate(): GenerationResult {
+        val validation = ProjectValidator(projectRoot, inputFile).validate()
+        val project = validation.project
+            ?: return GenerationResult(id, validation.problems, validation.timeline, false)
+        val timeline = project.timeline
+        println(timeline)
+
+        val svgBuilder = TimelineSvgBuilder(timeline, project.cssContents, project.histories)
+        val html = svgBuilder.toHTML()
+        val svg = svgBuilder.toSVG()
+
+        val outputFolder = File(projectRoot, "output")
+        if (!outputFolder.exists() && !outputFolder.mkdirs()) {
+            throw IOException("Could not create output folder $outputFolder")
+        }
+        writeSafely(File(outputFolder, "$id.css"), project.cssContents, "CSS")
+        writeSafely(File(outputFolder, "$id.html"), html, "HTML")
+        writeSafely(File(outputFolder, "$id.svg"), svg, "SVG")
+        return GenerationResult(id, validation.problems, timeline, true)
+    }
+
+    private fun report(result: GenerationResult) {
+        for (problem in result.problems) {
+            val line = problem.format()
+            if (problem.severity == Severity.ERROR) System.err.println(line) else println(line)
+        }
+        val failure = result.failure
+        if (failure != null) {
+            System.err.println("ERROR $id: unexpected program error: $failure")
+            failure.printStackTrace()
+        }
+        val errors = result.errors.size
+        val warnings = result.warnings.size
+        if (result.succeeded) {
+            println("Done generating timeline $id: " + count(errors, "error") + ", " + count(warnings, "warning"))
+        } else {
+            System.err.println("FAILED timeline $id: " + count(errors, "error") + ", " + count(warnings, "warning") + "; no output written")
+        }
+    }
+
+    private fun count(n: Int, word: String): String = n.toString() + " " + word + if (n == 1) "" else "s"
+
+    private fun writeSafely(file: File, contents: String, kind: String) {
+        println("Writing $kind file $file")
+        val temporary = File.createTempFile(file.name, ".tmp", file.parentFile)
+        try {
+            temporary.writeText(contents)
+            try {
+                Files.move(temporary.toPath(), file.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
+            } catch (e: AtomicMoveNotSupportedException) {
+                Files.move(temporary.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING)
+            }
+        } finally {
+            Files.deleteIfExists(temporary.toPath())
+        }
     }
 
     companion object {
         /** The file name without its extension, which names the project and its output files. */
-        private fun timelineId(inputFile: File): String =
+        fun timelineId(inputFile: File): String =
             inputFile.absolutePath.split(".")[0].substringAfterLast(File.separator)
     }
 }
