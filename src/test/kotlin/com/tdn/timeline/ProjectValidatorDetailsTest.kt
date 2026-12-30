@@ -4,7 +4,6 @@ import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import com.tdn.timeline.validation.ProjectValidator
 import com.tdn.timeline.validation.ValidationResult
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -21,25 +20,12 @@ class ProjectValidatorDetailsTest {
     @JvmField
     val folder = TemporaryFolder()
 
-    private lateinit var previousLoader: ClassLoader
     private lateinit var dir: File
 
     @Before
     fun setUp() {
         dir = folder.newFolder("Project")
-        val classpath = folder.newFolder("classpath")
-        File(classpath, "history").mkdirs()
-        previousLoader = Thread.currentThread().contextClassLoader
-        Thread.currentThread().contextClassLoader = classpath.toURI().toURL().let {
-            java.net.URLClassLoader(arrayOf(it), previousLoader)
-        }
         File(dir, "Project.css").writeText("css")
-    }
-
-    @After
-    fun tearDown() {
-        (Thread.currentThread().contextClassLoader as java.net.URLClassLoader).close()
-        Thread.currentThread().contextClassLoader = previousLoader
     }
 
     private fun timeline(): JsonObject = JsonParser.parseString(
@@ -64,7 +50,8 @@ class ProjectValidatorDetailsTest {
         t: JsonObject = timeline(),
         h: String = history("""[{"name":"D","people":[$person]}]"""),
     ): ValidationResult {
-        File(dir.parentFile, "classpath/history/detail.json").writeText(h)
+        File(dir.parentFile, "history").mkdirs()
+        File(dir.parentFile, "history/detail.json").writeText(h)
         val input = File(dir, "Project.json")
         input.writeText(t.toString())
         return ProjectValidator(dir, input).validate()

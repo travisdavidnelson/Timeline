@@ -40,6 +40,10 @@ class TimelineSnapshotTest(private val project: String) {
         val update = shouldUpdate()
         val source = SOURCE.resolve(project)
         val projectCopy = temporaryFolder.newFolder(project).toPath()
+        val historyCopy = temporaryFolder.newFolder("history").toPath()
+        for (history in files(SOURCE.resolve("history"), ".json")) {
+            Files.copy(history, historyCopy.resolve(history.fileName))
+        }
         val snapshotDirectory = SNAPSHOTS.resolve(project)
         val actualDirectory = ACTUAL.resolve(project)
 

@@ -7,22 +7,21 @@ import org.junit.Assert.assertTrue
 import org.junit.rules.TemporaryFolder
 import org.w3c.dom.Element
 import java.io.File
-import java.net.URLClassLoader
 import java.time.Clock
 import java.time.Instant
 import java.time.ZoneOffset
 import javax.xml.parsers.DocumentBuilderFactory
 
 /**
- * Builds small timeline projects in a temporary folder, with their history files on a
- * temporary classpath, and validates or generates them.
+ * Builds small timeline projects in a temporary folder, with their history files in
+ * that folder's history directory, and validates or generates them.
  *
  * Every project uses [CONFIG], a small layout with the importance levels major, semimajor and minor.
  */
 class ProjectFixture(private val folder: TemporaryFolder) {
 
-    /** A project folder and the classpath folder that holds its history files. */
-    class Project(val dir: File, val classpath: File)
+    /** A project folder beside the root's history directory. */
+    class Project(val dir: File)
 
     /** The parsed SVG of a generated timeline, with helpers for finding bars and labels. */
     class Svg(val text: String) {
@@ -66,46 +65,30 @@ class ProjectFixture(private val folder: TemporaryFolder) {
     ): Project {
         val root = folder.newFolder()
         val dir = File(root, "Proj").apply { mkdirs() }
-        val classpath = File(root, "cp")
-        File(classpath, "history").mkdirs()
-        for ((name, content) in resources) File(classpath, "history/$name.json").writeText(content)
+        File(root, "history").mkdirs()
+        for ((name, content) in resources) File(root, "history/$name.json").writeText(content)
         File(dir, "Proj.json").writeText(json)
         File(dir, "Proj.css").writeText(css)
-        return Project(dir, classpath)
-    }
-
-    fun <T> onClasspath(classpath: File, block: () -> T): T {
-        val thread = Thread.currentThread()
-        val previous = thread.contextClassLoader
-        return URLClassLoader(arrayOf(classpath.toURI().toURL()), previous).use { loader ->
-            thread.contextClassLoader = loader
-            try {
-                block()
-            } finally {
-                thread.contextClassLoader = previous
-            }
-        }
+        return Project(dir)
     }
 
     fun validate(json: String, resources: Map<String, String> = emptyMap()): ValidationResult {
         val project = project(json, resources)
-        return onClasspath(project.classpath) { ProjectValidator(project.dir, File(project.dir, "Proj.json")).validate() }
+        return ProjectValidator(project.dir, File(project.dir, "Proj.json")).validate()
     }
 
     /** Generates the project with a fixed clock and returns its SVG. Fails the test if generation fails. */
     fun generate(json: String, resources: Map<String, String> = emptyMap(), css: String = DEFAULT_CSS): Svg {
         val project = project(json, resources, css)
-        return onClasspath(project.classpath) {
-            lateinit var result: GenerationResult
-            TimelineClock.useClock(FIXED_CLOCK).use {
-                captureOutput { result = TimelineBuilder(project.dir, File(project.dir, "Proj.json")).generateTimeline() }
-            }
-            assertTrue(
-                "Generation failed: " + result.problems.map { it.format() } + " " + (result.failure ?: ""),
-                result.succeeded,
-            )
-            Svg(File(project.dir, "output/Proj.svg").readText())
+        lateinit var result: GenerationResult
+        TimelineClock.useClock(FIXED_CLOCK).use {
+            captureOutput { result = TimelineBuilder(project.dir, File(project.dir, "Proj.json")).generateTimeline() }
         }
+        assertTrue(
+            "Generation failed: " + result.problems.map { it.format() } + " " + (result.failure ?: ""),
+            result.succeeded,
+        )
+        return Svg(File(project.dir, "output/Proj.svg").readText())
     }
 
     companion object {

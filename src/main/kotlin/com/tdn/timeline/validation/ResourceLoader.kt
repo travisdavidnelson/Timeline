@@ -2,9 +2,13 @@ package com.tdn.timeline.validation
 
 import com.google.gson.JsonObject
 import com.tdn.timeline.DrawKind
+import java.io.File
+import java.io.IOException
 
 /**
- * Loads history files named by `resources` and sends each one to the checks for its format.
+ * Loads history files named by resources from [historyFolder], the history folder of the timeline root,
+ * and sends each one to the checks for its format. Files are read on every run, so edits need no rebuild.
+ * There is no fallback to copies bundled in the jar.
  *
  * A file already on the current path is a cycle and is reported with that chain.
  * Nesting deeper than [ProjectValidator.MAX_DEPTH] is rejected. A file's own errors are
@@ -13,6 +17,7 @@ import com.tdn.timeline.DrawKind
 internal class ResourceLoader(
     private val state: ValidationState,
     private val files: JsonFiles,
+    private val historyFolder: File,
     private val checks: () -> HistoryChecks,
 ) {
     private val problems = state.problems
@@ -63,13 +68,34 @@ internal class ResourceLoader(
         state.parsedResources[resource]?.let { return it }
         if (resource in state.failedResources) return null
         val resourceName = "history/$resource.json"
-        val stream = Thread.currentThread().contextClassLoader.getResourceAsStream(resourceName)
-        if (stream == null) {
+
+        fun fail(message: String): JsonObject? {
             state.failedResources.add(resource)
-            problems.error(resourceName, "", subject, "the history file is missing (named by channel resource \"$resource\")")
+            problems.error(resourceName, "", subject, message)
             return null
         }
-        val text = stream.use { it.readBytes().toString(Charsets.UTF_8) }
+
+        if (resource == "." || resource == ".." || resource.any { it == '/' || it == '\\' || it == ':' || it.isISOControl() }) {
+            return fail("resource \"$resource\" is not allowed: a resource must name a file directly inside the history folder")
+        }
+        val file = File(historyFolder, "$resource.json")
+        val location = file.absoluteFile.toPath().normalize()
+        val text = try {
+            val inside = file.canonicalFile.parentFile == historyFolder.canonicalFile
+            when {
+                !inside -> {
+                    fail("resource \"$resource\" is not allowed: $location points outside the history folder")
+                    return null
+                }
+                !file.isFile -> {
+                    fail("the history file is missing (named by channel resource \"$resource\"); looked for $location")
+                    return null
+                }
+                else -> file.readBytes().toString(Charsets.UTF_8)
+            }
+        } catch (e: IOException) {
+            return fail("the history file could not be read from $location: ${e.message}")
+        }
         val parsed = files.parse(text, resourceName)
         if (parsed == null || !parsed.isJsonObject) {
             state.failedResources.add(resource)

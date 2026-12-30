@@ -41,6 +41,7 @@ class EdgeCasesTest {
 
     private fun generateTwiceAndCompare() {
         val project = folder.newFolder("AncientNearEast")
+        copyHistoryTo(folder.root)
         val source = File("src/main/resources/AncientNearEast")
         for (name in listOf("AncientNearEast.json", "AncientNearEast.css")) {
             Files.copy(File(source, name).toPath(), File(project, name).toPath())

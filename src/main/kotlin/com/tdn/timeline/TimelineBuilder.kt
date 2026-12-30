@@ -33,7 +33,11 @@ class GenerationResult(
  * output files are left as they are. Otherwise all three outputs are built in memory and
  * then written, each through a temporary file that replaces the old one in one step.
  */
-class TimelineBuilder(private val projectRoot: File, private val inputFile: File) {
+class TimelineBuilder(
+    private val projectRoot: File,
+    private val inputFile: File,
+    private val historyFolder: File = File(projectRoot.absoluteFile.parentFile, "history"),
+) {
 
     private val id: String = timelineId(inputFile)
 
@@ -51,7 +55,7 @@ class TimelineBuilder(private val projectRoot: File, private val inputFile: File
     }
 
     private fun generate(): GenerationResult {
-        val validation = ProjectValidator(projectRoot, inputFile).validate()
+        val validation = ProjectValidator(projectRoot, inputFile, historyFolder = historyFolder).validate()
         val project = validation.project
             ?: return GenerationResult(id, validation.problems, validation.timeline, false)
         val timeline = project.timeline

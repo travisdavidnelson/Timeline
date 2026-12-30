@@ -5,7 +5,6 @@ import com.tdn.timeline.validation.ValidationResult
 import org.junit.rules.TemporaryFolder
 import org.w3c.dom.Element
 import java.io.File
-import java.net.URLClassLoader
 import javax.xml.parsers.DocumentBuilderFactory
 
 /** Builds approximation projects entirely inside a temporary folder, including their history. */
@@ -19,9 +18,8 @@ internal class ApproximationFixture(private val folder: TemporaryFolder) {
     ): T {
         val root = folder.newFolder()
         val dir = File(root, "Approx").apply { mkdirs() }
-        val classpath = File(root, "classpath")
-        File(classpath, "history").mkdirs()
-        File(classpath, "history/approx-test.json").writeText(
+        File(root, "history").mkdirs()
+        File(root, "history/approx-test.json").writeText(
             """{"name":"H","dynastyGroups":[{"name":"G","dynasties":[{"name":"D","people":[""" +
                 people + """]}]}]}""",
         )
@@ -43,18 +41,9 @@ internal class ApproximationFixture(private val folder: TemporaryFolder) {
                   """ + extra + "}}",
         )
         File(dir, "Approx.css").writeText(".human {fill:gold}\n.era {fill:gold}\n")
-        val thread = Thread.currentThread()
-        val previous = thread.contextClassLoader
-        return URLClassLoader(arrayOf(classpath.toURI().toURL()), previous).use { loader ->
-            thread.contextClassLoader = loader
-            try {
-                var result: Result<T>? = null
-                captureOutput { result = runCatching { action(dir) } }
-                checkNotNull(result).getOrThrow()
-            } finally {
-                thread.contextClassLoader = previous
-            }
-        }
+        var result: Result<T>? = null
+        captureOutput { result = runCatching { action(dir) } }
+        return checkNotNull(result).getOrThrow()
     }
 
     fun validate(people: String = "", events: String = "", defaultDuration: String? = null): ValidationResult =

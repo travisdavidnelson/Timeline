@@ -4,11 +4,12 @@ import java.io.File
 import kotlin.system.exitProcess
 
 /**
- * Command-line entry point: timeline.sh <project root> [project ...].
+ * Command-line entry point: timeline.sh [--check] <project root> [project ...].
  *
  * Without project names, every folder in the project root is generated, except the
  * shared history folder. Exit codes: 0 when every project succeeded, 1 when any
  * project failed, 2 for wrong usage or a bad root path.
+ * With --check first, the projects are only validated and no files are written.
  */
 object TimelineCommand {
 
@@ -16,7 +17,8 @@ object TimelineCommand {
     const val EXIT_FAILED = 1
     const val EXIT_USAGE = 2
 
-    private const val HISTORY_FOLDER = "history"
+    const val HISTORY_FOLDER = "history"
+    private const val CHECK_OPTION = "--check"
 
     @JvmStatic
     fun main(args: Array<String>) {
@@ -25,11 +27,15 @@ object TimelineCommand {
 
     /** Runs the command and returns the exit code, without ending the JVM. */
     fun run(args: Array<String>): Int {
-        if (args.isEmpty()) {
-            System.err.println("Usage: java -jar ./target/timeline-0.0.1-SNAPSHOT.jar /path/to/root/ TimelineFolder*")
+        val checkOnly = args.isNotEmpty() && args[0] == CHECK_OPTION
+        val remaining = if (checkOnly) args.copyOfRange(1, args.size) else args
+        if (remaining.isEmpty() || remaining.any { it.startsWith("--") }) {
+            System.err.println("Usage: bin/timeline.sh [--check] /path/to/root/ [project ...]")
+            System.err.println("  Runs: java -jar ./target/timeline-0.0.1-SNAPSHOT.jar [--check] /path/to/root/ [project ...]")
+            System.err.println("  --check validates the timelines and history files without writing any files.")
             return EXIT_USAGE
         }
-        val rootPath = args[0]
+        val rootPath = remaining[0]
         val root = File(rootPath)
         if (!root.exists()) {
             System.err.println("Root path does not exist $rootPath")
@@ -39,14 +45,12 @@ object TimelineCommand {
             System.err.println("Root path is not a directory $rootPath")
             return EXIT_USAGE
         }
-        val projects = if (args.size > 1) {
-            args.copyOfRange(1, args.size).toList()
-        } else {
-            (root.listFiles() ?: emptyArray())
-                .filter { it.isDirectory && it.name != HISTORY_FOLDER }
-                .map { it.name }
-                .sorted()
-        }
+        val allProjects = (root.listFiles() ?: emptyArray())
+            .filter { it.isDirectory && it.name != HISTORY_FOLDER }
+            .map { it.name }
+            .sorted()
+        val projects = if (remaining.size > 1) remaining.copyOfRange(1, remaining.size).toList() else allProjects
+        if (checkOnly) return TimelineChecker(root).check(projects, allProjects)
         println("Found projects $projects")
 
         var succeeded = 0
@@ -63,7 +67,7 @@ object TimelineCommand {
                 summaries.add("$project: FAILED, unknown project")
                 continue
             }
-            val dataFiles = (projectFolder.listFiles { _, name -> name.endsWith(".json") } ?: emptyArray()).sortedBy { it.name }
+            val dataFiles = dataFiles(projectFolder)
             println("Found dataFiles " + dataFiles.map { it.absolutePath })
             if (dataFiles.isEmpty()) {
                 System.err.println("ERROR project $project: no .json timeline file in $projectFolder")
@@ -72,7 +76,7 @@ object TimelineCommand {
                 continue
             }
             for (dataFile in dataFiles) {
-                val result = TimelineBuilder(projectFolder, dataFile).generateTimeline()
+                val result = TimelineBuilder(projectFolder, dataFile, File(root, HISTORY_FOLDER)).generateTimeline()
                 errorCount += result.errors.size + if (result.failure != null) 1 else 0
                 warningCount += result.warnings.size
                 if (result.succeeded) succeeded++ else failed++
@@ -87,5 +91,8 @@ object TimelineCommand {
         return if (failed > 0) EXIT_FAILED else EXIT_OK
     }
 
-    private fun count(n: Int, word: String): String = n.toString() + " " + word + if (n == 1) "" else "s"
+    internal fun dataFiles(folder: File): List<File> =
+        (folder.listFiles { _, name -> name.endsWith(".json") } ?: emptyArray()).sortedBy { it.name }
+
+    internal fun count(n: Int, word: String): String = n.toString() + " " + word + if (n == 1) "" else "s"
 }

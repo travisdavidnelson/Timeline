@@ -10,7 +10,6 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
-import java.net.URLClassLoader
 
 class RecursiveValidationTest {
 
@@ -35,23 +34,13 @@ class RecursiveValidationTest {
     private fun validate(timelineJson: String, resources: Map<String, String> = emptyMap()): ValidationResult {
         val root = folder.newFolder()
         val dir = File(root, "Proj").apply { mkdirs() }
-        val cp = File(root, "cp")
-        File(cp, "history").mkdirs()
+        File(root, "history").mkdirs()
         for ((name, content) in resources) {
-            File(cp, "history/$name.json").writeText(content)
+            File(root, "history/$name.json").writeText(content)
         }
         File(dir, "Proj.json").writeText(timelineJson)
         File(dir, "Proj.css").writeText(".human {fill:gold}\n")
-        val thread = Thread.currentThread()
-        val previous = thread.contextClassLoader
-        return URLClassLoader(arrayOf(cp.toURI().toURL()), previous).use { loader ->
-            thread.contextClassLoader = loader
-            try {
-                ProjectValidator(dir, File(dir, "Proj.json")).validate()
-            } finally {
-                thread.contextClassLoader = previous
-            }
-        }
+        return ProjectValidator(dir, File(dir, "Proj.json")).validate()
     }
 
     private fun timeline(body: String): String =

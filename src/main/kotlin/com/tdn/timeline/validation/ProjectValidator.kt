@@ -19,6 +19,8 @@ class ValidationResult(
     val project: ValidatedProject?,
     /** The timeline if the file could be read, even when it has errors. */
     val timeline: TimelineItem?,
+    /** Names of the history files this project referred to, whether or not they could be read. */
+    val historyResources: Set<String> = emptySet(),
 ) {
     val errors: List<Problem> get() = problems.filter { it.severity == Severity.ERROR }
     val warnings: List<Problem> get() = problems.filter { it.severity == Severity.WARNING }
@@ -39,6 +41,8 @@ class ProjectValidator(
     private val projectFolder: File,
     private val inputFile: File,
     private val gradientDefs: File = File("src/main/resources/gradientDefs.txt"),
+    /** The folder history files are read from: history beside the project folders. */
+    private val historyFolder: File = File(projectFolder.absoluteFile.parentFile, "history"),
 ) {
     private val state = ValidationState(inputFile.name)
     private val problems = state.problems
@@ -47,7 +51,7 @@ class ProjectValidator(
     private val timespans = TimespanChecks(state)
     private val configChecks = ConfigChecks(state, timespans)
     // The loader and the format checks call each other, so the loader looks up the checks when it first loads a file.
-    private val resources = ResourceLoader(state, files) { historyChecks }
+    private val resources = ResourceLoader(state, files, historyFolder) { historyChecks }
     private val legacy: LegacyFormatChecks = LegacyFormatChecks(state, timespans, resources)
     private val recursive: RecursiveFormatChecks = RecursiveFormatChecks(state, timespans, resources)
     private val historyChecks: HistoryChecks = HistoryChecks(legacy, recursive)
@@ -109,7 +113,13 @@ class ProjectValidator(
         } else {
             null
         }
-        return ValidationResult(problems.problems, project, timeline)
+        return ValidationResult(problems.problems, project, timeline, state.parsedResources.keys + state.failedResources)
+    }
+
+    /** Checks a single history file that no timeline refers to. Importance settings belong to a timeline, so they are not checked here. */
+    internal fun validateHistoryFile(resource: String): List<Problem> {
+        resources.loadAndCheck(resource, "", "", null, parentDraw = null, depth = 1, activeChain = emptyList())
+        return problems.problems
     }
 
     private fun buildTree(obj: JsonObject, id: String): TimelineItem? =

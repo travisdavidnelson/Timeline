@@ -9,7 +9,6 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import org.w3c.dom.Element
 import java.io.File
-import java.net.URLClassLoader
 import javax.xml.parsers.DocumentBuilderFactory
 
 class RecursiveDrawingTest {
@@ -39,28 +38,18 @@ class RecursiveDrawingTest {
     ): SvgDoc {
         val root = folder.newFolder()
         val dir = File(root, "Rec").apply { mkdirs() }
-        val cp = File(root, "cp")
-        File(cp, "history").mkdirs()
+        File(root, "history").mkdirs()
         for ((name, content) in resources) {
-            File(cp, "history/$name.json").writeText(content)
+            File(root, "history/$name.json").writeText(content)
         }
         File(dir, "Rec.json").writeText(timelineJson)
         File(dir, "Rec.css").writeText(css)
-        val thread = Thread.currentThread()
-        val previous = thread.contextClassLoader
-        return URLClassLoader(arrayOf(cp.toURI().toURL()), previous).use { loader ->
-            thread.contextClassLoader = loader
-            try {
-                lateinit var result: GenerationResult
-                captureOutput { result = TimelineBuilder(dir, File(dir, "Rec.json")).generateTimeline() }
-                check(result.succeeded) {
-                    "Generation failed: " + result.errors.joinToString { it.format() } + " " + (result.failure ?: "")
-                }
-                SvgDoc(File(dir, "output/Rec.svg").readText())
-            } finally {
-                thread.contextClassLoader = previous
-            }
+        lateinit var result: GenerationResult
+        captureOutput { result = TimelineBuilder(dir, File(dir, "Rec.json")).generateTimeline() }
+        check(result.succeeded) {
+            "Generation failed: " + result.errors.joinToString { it.format() } + " " + (result.failure ?: "")
         }
+        return SvgDoc(File(dir, "output/Rec.svg").readText())
     }
 
     private fun timeline(body: String, extraConfig: String = ""): String {

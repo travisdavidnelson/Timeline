@@ -21,6 +21,7 @@ class TimelineBuilderTest {
     private fun copyProject(name: String): Path {
         val source = Path.of("src", "main", "resources", name)
         val target = folder.newFolder(name).toPath()
+        copyHistoryTo(folder.root)
         Files.list(source).use { stream ->
             stream.filter { Files.isRegularFile(it) }.forEach { Files.copy(it, target.resolve(it.fileName)) }
         }
@@ -29,6 +30,7 @@ class TimelineBuilderTest {
 
     private fun copyRoot(): Path {
         val root = folder.newFolder("root").toPath()
+        copyHistoryTo(root.toFile())
         for (name in listOf("AncientNearEast", "RomanEmpire")) {
             val project = copyProject(name)
             Files.move(project, root.resolve(name))
@@ -111,7 +113,7 @@ class TimelineBuilderTest {
     @Test
     fun commandLineReportsUsageAndBadRoots() {
         val usage = captureOutput { TimelineCommand.run(arrayOf()) }
-        assertTrue(usage.err.startsWith("Usage: java -jar"))
+        assertTrue(usage.err.startsWith("Usage: bin/timeline.sh [--check]"))
 
         val missing = folder.root.resolve("missing").toString()
         val missingOutput = captureOutput { TimelineCommand.run(arrayOf(missing)) }

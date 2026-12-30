@@ -17,7 +17,7 @@ import java.nio.file.Files
  * failure, failed writes, mixed results, unknown projects, the skipped history folder and exit codes.
  *
  * Each test builds its own project root in a temporary folder. History files are read from the
- * classpath, so tests add history files under a temporary classpath root when needed.
+ * history folder of that temporary root.
  */
 class ErrorHandlingTest {
 
@@ -47,6 +47,7 @@ class ErrorHandlingTest {
     /** Creates root/<project>/<project>.json and .css, and returns the project folder. */
     private fun project(root: File, name: String, json: String, css: Boolean = true): File {
         val dir = File(root, name).apply { mkdirs() }
+        if (!File(root, "history").exists()) copyHistoryTo(root)
         File(dir, "$name.json").writeText(json)
         if (css) File(dir, "$name.css").writeText("css\n")
         return dir
@@ -98,7 +99,7 @@ class ErrorHandlingTest {
     fun missingHistoryFileIsReported() {
         val dir = project(root(), "NoHistory", timelineJson(channel("no-such-history")))
         assertEquals(
-            listOf("ERROR history/no-such-history.json (C): the history file is missing (named by channel resource \"no-such-history\")"),
+            listOf("ERROR history/no-such-history.json (C): the history file is missing (named by channel resource \"no-such-history\"); looked for " + File(dir.parentFile, "history/no-such-history.json").absolutePath),
             errors(dir, "NoHistory"),
         )
     }
@@ -173,12 +174,12 @@ class ErrorHandlingTest {
         assertTrue(e.any { it.contains("history file is missing") })
     }
 
-    // ---- history content, using the test history on the classpath ----
+    // ---- history content, using the test history files ----
 
     @Test
     fun historyProblemsNameTheFilePathAndPerson() {
-        val dir = project(root(), "History", timelineJson(channel("test-history")))
-        val result = validate(dir, "History")
+        val dir = project(root(), "HistoryProject", timelineJson(channel("test-history")))
+        val result = validate(dir, "HistoryProject")
         // test-history uses importance minor and major, both configured, so it is clean.
         assertEquals(result.problems.map { it.format() }.toString(), 0, result.errors.size)
     }
