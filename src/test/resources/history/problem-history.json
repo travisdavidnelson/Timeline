@@ -1,0 +1,16 @@
+{
+  "name": "Problem history",
+  "dynastyGroups": [
+    {"name": "Empty group"},
+    {"name": "Group", "dynasties": [
+      {"name": "Empty dynasty", "people": []},
+      {"name": "Dynasty", "people": [
+        {"name": "No dates", "importance": "minor"},
+        {"name": "Odd importance", "importance": "petty", "timespan": {"start": "5", "end": "9"}},
+        {"importance": "minor", "timespan": {"start": "5", "end": "9"}},
+        {"name": "Bad title", "importance": "minor", "timespan": {"start": "5", "end": "9"},
+         "titles": [{"name": "king", "timespan": {"start": "6 Bc", "end": "8"}}]}
+      ]}
+    ]}
+  ]
+}

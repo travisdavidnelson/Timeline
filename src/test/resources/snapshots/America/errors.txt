@@ -1,0 +1,2 @@
+ERROR America.json: the timeline file is empty: it has no name, timespan, config or channels
+FAILED timeline America: 1 error, 0 warnings; no output written

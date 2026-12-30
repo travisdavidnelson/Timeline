@@ -1,0 +1,27 @@
+{
+  "name": "Test history",
+  "backgroundEvents": [
+    {"name": "Channel era", "style": "era", "timespan": {"start": "40 BC", "end": "40", "endApproximate": true}}
+  ],
+  "dynastyGroups": [
+    {"name": "Group 1", "backgroundEvents": [{"name": "Group era", "style": "era", "timespan": {"start": "30 BC", "duration": "5y"}}],
+     "dynasties": [
+      {"name": "Dynasty A", "mark": true,
+       "backgroundEvents": [{"name": "Dynasty era", "style": "era", "timespan": {"start": "45 BC", "end": "10 BC"}}],
+       "people": [
+        {"name": "Test Person", "importance": "major", "fate": "died", "style": "roman",
+         "timespan": {"start": "40 BC", "end": "10"},
+         "titles": [{"name": "king", "timespan": {"start": "30 BC", "end": "20 BC", "startApproximate": true, "endApproximate": true}}],
+         "foregroundEvents": [{"name": "war", "style": "war", "timespan": {"start": "25 BC", "duration": "1y", "endApproximate": true}}]},
+        {"name": "Second Person", "importance": "minor", "pageBreak": true,
+         "titles": [{"name": "queen", "timespan": {"start": "5 BC", "end": "5"}}]}
+      ]},
+      {"name": "Dynasty B", "pageBreak": true, "people": [
+        {"name": "Third Person", "importance": "major", "timespan": {"start": "10", "end": "30"}}
+      ]}
+    ]},
+    {"name": "Group 2", "pageBreak": false, "dynasties": [
+      {"name": "Dynasty C", "people": [{"name": "Fourth Person", "importance": "minor", "timespan": {"start": "31", "end": "45"}}]}
+    ]}
+  ]
+}
