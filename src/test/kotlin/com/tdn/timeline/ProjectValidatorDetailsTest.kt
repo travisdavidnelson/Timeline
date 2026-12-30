@@ -135,7 +135,7 @@ class ProjectValidatorDetailsTest {
         t.add("channels", json("""[{"name":"A","resources":"detail"},{"name":"B","resources":"detail, detail"}]"""))
         val good = run(t, """{"name":"H","backgroungEvents":[],"dynastyGroups":[]}""")
         assertEquals(1, good.warnings.count { it.message.contains("backgroungEvents") })
-        assertEquals(setOf("detail"), good.project!!.histories.keys)
+        assertEquals(setOf("detail"), good.project!!.loadedResources)
         expectError(run(h = "[]"), "history/detail.json: the history file must contain a JSON object")
         expectError(run(h = "{broken"), "history/detail.json: the file is not valid JSON")
     }

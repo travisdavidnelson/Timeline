@@ -3,9 +3,8 @@ package com.tdn.timeline
 import com.google.gson.annotations.SerializedName
 import java.util.TreeMap
 
-
 /** Layout settings for a timeline, read from the project's JSON file. */
-class TimelineConfig : TimelineEvent() {
+class TimelineConfig {
     var defaultPersonStyle: String? = null
     var pixelsPerYear: Int = 0
     var heightInPixels: Int = 0

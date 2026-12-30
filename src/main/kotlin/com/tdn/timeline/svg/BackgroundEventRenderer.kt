@@ -1,23 +1,22 @@
 package com.tdn.timeline.svg
 
-import com.tdn.timeline.TimelineEvent
+import com.tdn.timeline.TimelineItem
 
-/** Draws background events, optionally with a footprint behind them. */
+/** Draws background bands, each with a footprint behind it. */
 internal class BackgroundEventRenderer(
     private val cursor: LayoutCursor,
     private val fades: ApproximateFades,
 ) {
-    fun draw(event: TimelineEvent, yStart: Int, yEnd: Int, addFootprint: Boolean, output: StringBuilder) {
-        val id = event.name!!.replace(" ", "_")
-        val span = event.getTimespan()!!
+    fun draw(event: TimelineItem, yStart: Int, yEnd: Int, output: StringBuilder) {
+        val name = event.name ?: return
+        val span = event.effectiveTimespan() ?: return
+        val id = name.replace(" ", "_")
         val placed = fades.background(span)
         output.append("<g><a xlink:href=\"http://en.wikipedia.org/wiki/$id\" target=\"_blank\">")
-        if (addFootprint) {
-            output.append(SvgMarkup.rectangle(id, placed.x, yStart, placed.width, yEnd - yStart, "footprint", placed.mask))
-        }
+        output.append(SvgMarkup.rectangle(id, placed.x, yStart, placed.width, yEnd - yStart, "footprint", placed.mask))
         output.append(SvgMarkup.rectangle(id, placed.x, yStart, placed.width, yEnd - yStart, event.style, placed.mask))
         output.append("<title>")
-        output.append(event.getAnnotation())
+        output.append(event.tooltipText(span))
         output.append("</title>")
         output.append("</a></g>\n")
         cursor.backgroundEventCount++

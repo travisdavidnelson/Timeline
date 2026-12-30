@@ -10,8 +10,10 @@ internal class TimelineScale(
 ) {
     private var slope = 0.0
 
-    fun xOf(instant: TimelineInstant?): Int =
-        Math.round(slope() * minDisplayInstant.getDifferenceInDays(instant!!)).toInt() + xStart
+    fun xOf(instant: TimelineInstant?): Int {
+        val target = instant ?: return xStart
+        return Math.round(slope() * minDisplayInstant.getDifferenceInDays(target)).toInt() + xStart
+    }
 
     fun widthOf(durationInDays: Int): Int = Math.max(1, Math.round(slope() * durationInDays).toInt())
 

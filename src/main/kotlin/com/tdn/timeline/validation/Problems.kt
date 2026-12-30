@@ -30,8 +30,6 @@ class ProblemCollector {
     private val found = ArrayList<Problem>()
 
     val problems: List<Problem> get() = found
-    val errors: List<Problem> get() = found.filter { it.severity == Severity.ERROR }
-    val warnings: List<Problem> get() = found.filter { it.severity == Severity.WARNING }
     val hasErrors: Boolean get() = found.any { it.severity == Severity.ERROR }
 
     fun error(file: String, path: String, subject: String?, message: String) {

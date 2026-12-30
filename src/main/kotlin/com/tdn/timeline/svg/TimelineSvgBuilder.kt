@@ -1,30 +1,27 @@
 package com.tdn.timeline.svg
 
-import com.tdn.timeline.History
-import com.tdn.timeline.Timeline
-import com.tdn.timeline.TimelineEvent
+import com.tdn.timeline.DrawKind
+import com.tdn.timeline.TimelineConfig
+import com.tdn.timeline.TimelineItem
 import com.tdn.timeline.util.TimelineInstant
-import java.util.Locale
 
 /**
- * Draws a [Timeline] as SVG, and wraps it in an HTML page.
+ * Draws a [TimelineItem] root as SVG, and wraps it in an HTML page.
  *
- * History for each channel comes from the files loaded during validation.
+ * Referenced history files are already expanded into the [timeline] item tree during validation.
  */
 class TimelineSvgBuilder(
-    private val timeline: Timeline,
+    private val timeline: TimelineItem,
     cssContents: String,
-    private val histories: Map<String, History>,
 ) {
-
-    private val config = timeline.config
+    private val config: TimelineConfig = timeline.config ?: TimelineConfig()
     private val minDisplayInstant: TimelineInstant
     private val maxDisplayInstant: TimelineInstant
     private val scale: TimelineScale
     private val width: Int
     private val height = config.heightInPixels
     private val cursor = LayoutCursor()
-    private val dynasties: DynastyRenderer
+    private val items: ItemRenderer
     private val backgroundEvents: BackgroundEventRenderer
     private val page: SvgPage
     private val fadeDefinitions = FadeDefinitions()
@@ -32,17 +29,17 @@ class TimelineSvgBuilder(
     private var svg: String? = null
 
     init {
-        val timespan = timeline.getTimespan()!!
-        minDisplayInstant = timespan.start!!
-        maxDisplayInstant = timespan.getEnd()!!
+        val timespan = requireNotNull(timeline.timespan) { "Timeline has no timespan" }
+        minDisplayInstant = requireNotNull(timespan.start) { "Timeline timespan has no start" }
+        maxDisplayInstant = requireNotNull(timespan.getEnd()) { "Timeline timespan has no end" }
         scale = TimelineScale(config.pixelsPerYear, config.horizontalStart, minDisplayInstant)
         width = 2 * config.horizontalStart + scale.widthOf(minDisplayInstant.getDifferenceInDays(maxDisplayInstant))
         println("Width is $width pixels")
         println("Timeline height is $height pixels")
         cursor.dynastyStart = config.yTimelineStart + config.dynastyStart
         val fades = ApproximateFades(config, scale, timespan, fadeDefinitions)
-        dynasties = DynastyRenderer(timeline, scale, cursor, fades)
         backgroundEvents = BackgroundEventRenderer(cursor, fades)
+        items = ItemRenderer(config, scale, minDisplayInstant, maxDisplayInstant, cursor, fades, backgroundEvents)
         page = SvgPage(timeline, cssContents, width, height, fadeDefinitions)
     }
 
@@ -60,31 +57,29 @@ class TimelineSvgBuilder(
         timelineLines.append(horizontalLine(config.yTimelineStart))
         timelineYPositions.add(config.yTimelineStart)
         var channelStart = config.yTimelineStart + config.dynastyStart
-        for (channel in timeline.channels) {
-            run {
-                println("  adding channel $channel")
-                val channelBackgroundEvents = ArrayList<TimelineEvent>()
-                for (resource in (channel.resources ?: "").split(",")) {
-                    println("  processing resource $resource")
-                    val history = histories[resource.trim()]
-                        ?: throw IllegalStateException("History $resource was not loaded; validation should have reported it")
-                    println("  adding history $history")
 
-                    timelineLines.append(horizontalLine(channelStart))
-                    drawHistory(history, channelStart, foreground, backgroundMin)
-                    collectChannelBackgroundEvents(history, channelBackgroundEvents, backgroundMin)
+        val looseBackgrounds = ArrayList<TimelineItem>()
+        var drewLooseTopLevel = false
+        for (child in timeline.children) {
+            val kind = child.effectiveDraw(null)
+            when (kind) {
+                DrawKind.BACKGROUND -> looseBackgrounds.add(child)
+                DrawKind.SECTION -> {
+                    channelStart = items.drawSection(child, channelStart, timelineLines, foreground, backgroundMid, backgroundMin)
+                    timelineYPositions.add(channelStart)
                 }
-
-                for (backgroundEvent in channelBackgroundEvents) {
-                    println("  adding backgroundEvent $backgroundEvent")
-                    backgroundEvents.draw(backgroundEvent, channelStart, cursor.maxLifetimeYEnd + config.dynastyDiff, true, backgroundMid)
+                else -> {
+                    if (!drewLooseTopLevel) {
+                        timelineLines.append(horizontalLine(channelStart))
+                        cursor.dynastyStart = channelStart + config.dynastyBackgroundTitleOffset
+                        cursor.nextPersonYStart = cursor.dynastyStart
+                        drewLooseTopLevel = true
+                    }
+                    items.drawTopLevelItem(
+                        child, channelStart + config.dynastyBackgroundTitleOffset, channelStart,
+                        foreground, backgroundMin, looseBackgrounds,
+                    )
                 }
-
-                val textYStart = cursor.maxLifetimeYEnd - config.channelYOffset
-                foreground.append(SvgMarkup.text(channel.name!!.uppercase(Locale.getDefault()), config.channelXOffset, textYStart, "channel"))
-                channelStart = cursor.maxLifetimeYEnd + config.dynastyDiff
-                timelineYPositions.add(channelStart)
-                cursor.channelCount++
             }
         }
 
@@ -99,46 +94,18 @@ class TimelineSvgBuilder(
             ).draw(),
         )
 
-        for (backgroundEvent in timeline.backgroundEvents) {
-            backgroundEvents.draw(backgroundEvent, config.yTimelineStart, bottomY, true, backgroundMax)
+        for (backgroundEvent in timeline.backgroundEvents + looseBackgrounds) {
+            backgroundEvents.draw(backgroundEvent, config.yTimelineStart, bottomY, backgroundMax)
         }
 
         val result = page.svgDocument(
             backgroundMax.toString(), backgroundMid.toString(), backgroundMin.toString(),
             timelineLines.toString(), foreground.toString(),
+            items.usedHeadingDepths,
         )
         svg = result
         cursor.printSummary()
         return result
-    }
-
-    private fun drawHistory(history: History, channelStart: Int, foreground: StringBuilder, backgroundMin: StringBuilder) {
-        for (series in history.dynastyGroups) {
-            if (!history.stackable) {
-                cursor.dynastyStart = if (!series.pageBreak) {
-                    cursor.nextPersonYStart
-                } else {
-                    channelStart + config.dynastyBackgroundTitleOffset
-                }
-            }
-            dynasties.drawGroup(series, foreground)
-        }
-    }
-
-    private fun collectChannelBackgroundEvents(history: History, channelBackgroundEvents: MutableList<TimelineEvent>, backgroundMin: StringBuilder) {
-        channelBackgroundEvents.addAll(history.backgroundEvents)
-        for (dynastyGroup in history.dynastyGroups) {
-            channelBackgroundEvents.addAll(dynastyGroup.backgroundEvents)
-            for (dynasty in dynastyGroup.dynasties) {
-                val lastPerson = DynastyRenderer.lastPersonOf(dynasty)
-                val backgroundYStart = dynasty.yStart - config.dynastyBackgroundTitleOffset - config.lifetimeYDiff
-                val yEnd = lastPerson.yStart + lastPerson.height + config.lifetimeYDiff
-                val backgroundYEnd = yEnd + config.lifetimeYDiff * 2
-                for (backgroundEvent in dynasty.backgroundEvents) {
-                    backgroundEvents.draw(backgroundEvent, backgroundYStart, backgroundYEnd, true, backgroundMin)
-                }
-            }
-        }
     }
 
     private fun horizontalLine(y: Int): String =

@@ -7,7 +7,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.Clock
 import java.time.Instant
-import java.time.LocalDate
 import java.time.ZoneOffset
 
 class TimelineInstantTest {
@@ -47,10 +46,14 @@ class TimelineInstantTest {
 
     @Test
     fun nowIsTodayAtMidnightUtc() {
-        val today = LocalDate.now()
+        // NOW is fixed when the class loads, so compare it with the clock rather than with today's date,
+        // which could differ if the JVM started on an earlier day.
         val now = TimelineInstant.NOW
-        assertEquals(today.year, now.year)
-        assertEquals(TimeUtilities.getInstant(today.year, today.monthValue, today.dayOfMonth), now)
+        val utc = now.instant.atZone(ZoneOffset.UTC)
+        assertEquals(0, utc.hour)
+        assertEquals(0, utc.minute)
+        assertEquals(now.year, utc.year)
+        assertTrue(Math.abs(now.instant.toEpochMilli() - System.currentTimeMillis()) < 2L * 24 * 60 * 60 * 1000)
     }
 
     @Test

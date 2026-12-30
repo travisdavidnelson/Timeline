@@ -1,22 +1,19 @@
 package com.tdn.timeline.svg
 
-import com.tdn.timeline.Dynasty
 import com.tdn.timeline.TimelineConfig
 import com.tdn.timeline.util.TimeUtilities
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
-import org.junit.Assert.assertThrows
 import org.junit.Test
-import java.util.NoSuchElementException
 
 /** Direct tests for the small drawing helpers that the snapshot projects do not exercise on their own. */
 class DrawingHelpersTest {
 
     @Test
     fun laterInstantIgnoresMissingDates() {
-        val early = TimeUtilities.getInstant(10)!!
-        val late = TimeUtilities.getInstant(20)!!
+        val early = TimeUtilities.getInstant(10)
+        val late = TimeUtilities.getInstant(20)
         assertSame(late, TimelineScale.later(early, late))
         assertSame(early, TimelineScale.later(early, early))
         assertSame(early, TimelineScale.later(early, null))
@@ -34,25 +31,12 @@ class DrawingHelpersTest {
 
     @Test
     fun positionsAreMeasuredFromTheStartOfTheTimeline() {
-        val scale = TimelineScale(365, 50, TimeUtilities.getInstant(1)!!)
+        val scale = TimelineScale(365, 50, TimeUtilities.getInstant(1))
         lateinit var x: Number
         com.tdn.timeline.captureOutput { x = scale.xOf(TimeUtilities.getInstant(3)) }
         // Two years after the start, at 365 pixels per year.
         assertEquals(50 + 2 * 365, x)
-    }
-
-    @Test
-    fun lastPersonIsTheOneDrawnLowest() {
-        val dynasty = Dynasty()
-        val top = com.tdn.timeline.Person().apply { yStart = 10 }
-        val bottom = com.tdn.timeline.Person().apply { yStart = 40 }
-        dynasty.people.addAll(listOf(bottom, top))
-        assertSame(bottom, DynastyRenderer.lastPersonOf(dynasty))
-    }
-
-    @Test
-    fun dynastyWithoutPeopleHasNoLastPerson() {
-        assertThrows(NoSuchElementException::class.java) { DynastyRenderer.lastPersonOf(Dynasty()) }
+        assertEquals(50, scale.xOf(null))
     }
 
     @Test

@@ -1,7 +1,6 @@
 package com.tdn.util
 
-import com.tdn.timeline.History
-import com.tdn.timeline.Timeline
+import com.tdn.timeline.TimelineItem
 import com.tdn.timeline.captureOutput
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -21,8 +20,8 @@ class FileUtilitiesTest {
     val folder = TemporaryFolder()
 
     @Test
-    fun readsLinesAndEndsEachWithNewline() {
-        val file = folder.newFile("a.txt")
+    fun readsFileLinesWithUnixLineEndings() {
+        val file = folder.newFile("sample.txt")
         Files.write(file.toPath(), "one\r\ntwo".toByteArray(StandardCharsets.UTF_8))
         assertEquals("one\ntwo\n", FileUtilities.getFileContents(file))
         assertEquals("one\ntwo\n", FileUtilities.getFileContents(file.path))
@@ -58,22 +57,22 @@ class ModelBuilderTest {
 
     @Test
     fun readsClasspathHistoryResources() {
-        val history = ModelBuilder<History>().deserialize(History::class.java, "history/ancient-rome.json")
+        val history = ModelBuilder<TimelineItem>().deserialize(TimelineItem::class.java, "history/ancient-rome.json")
         assertNotNull(history)
-        assertTrue(history!!.dynastyGroups.isNotEmpty())
+        assertTrue(history!!.children.isNotEmpty())
     }
 
     @Test(expected = NullPointerException::class)
     fun missingClasspathResourceFailsWithNullPointer() {
-        ModelBuilder<History>().deserialize(History::class.java, "history/does-not-exist.json")
+        ModelBuilder<TimelineItem>().deserialize(TimelineItem::class.java, "history/does-not-exist.json")
     }
 
     @Test
     fun readsFilesAndStrings() {
         val file = folder.newFile("t.json")
         Files.write(file.toPath(), """{"name": "From file"}""".toByteArray(StandardCharsets.UTF_8))
-        assertEquals("From file", ModelBuilder<Timeline>().deserialize(Timeline::class.java, file)!!.name)
-        assertEquals("From string", ModelBuilder<Timeline>().fromString(Timeline::class.java, """{"name": "From string"}""")!!.name)
-        assertNull(ModelBuilder<Timeline>().fromString(Timeline::class.java, "null"))
+        assertEquals("From file", ModelBuilder<TimelineItem>().deserialize(TimelineItem::class.java, file)!!.name)
+        assertEquals("From string", ModelBuilder<TimelineItem>().fromString(TimelineItem::class.java, """{"name": "From string"}""")!!.name)
+        assertNull(ModelBuilder<TimelineItem>().fromString(TimelineItem::class.java, "null"))
     }
 }

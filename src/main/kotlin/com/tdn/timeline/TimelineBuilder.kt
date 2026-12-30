@@ -15,7 +15,7 @@ class GenerationResult(
     val project: String,
     val problems: List<Problem>,
     /** The timeline that was read, or null if the file could not be read. */
-    val timeline: Timeline?,
+    val timeline: TimelineItem?,
     /** True if the output files were written. */
     val written: Boolean,
     /** An unexpected program error, kept with its stack trace. */
@@ -57,7 +57,7 @@ class TimelineBuilder(private val projectRoot: File, private val inputFile: File
         val timeline = project.timeline
         println(timeline)
 
-        val svgBuilder = TimelineSvgBuilder(timeline, project.cssContents, project.histories)
+        val svgBuilder = TimelineSvgBuilder(timeline, project.cssContents)
         val html = svgBuilder.toHTML()
         val svg = svgBuilder.toSVG()
 
@@ -99,7 +99,7 @@ class TimelineBuilder(private val projectRoot: File, private val inputFile: File
             temporary.writeText(contents)
             try {
                 Files.move(temporary.toPath(), file.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
-            } catch (e: AtomicMoveNotSupportedException) {
+            } catch (_: AtomicMoveNotSupportedException) {
                 Files.move(temporary.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING)
             }
         } finally {

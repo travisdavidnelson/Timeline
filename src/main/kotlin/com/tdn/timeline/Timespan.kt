@@ -1,7 +1,6 @@
 package com.tdn.timeline
 
 import com.google.gson.annotations.SerializedName
-
 import com.tdn.timeline.util.TimelineInstant
 import java.time.temporal.ChronoUnit
 
@@ -62,21 +61,17 @@ class Timespan {
      */
     fun getDuration(hardStop: Timespan?): Long {
         if (durationDays == 0L) {
-            var durationDaysStart = start
+            var durationDaysStart = start ?: return 0L
             val hardStart = hardStop?.start
-            if (hardStart != null && hardStart.isAfter(durationDaysStart!!)) {
+            if (hardStart != null && hardStart.isAfter(durationDaysStart)) {
                 durationDaysStart = hardStart
             }
-            var durationDaysEnd = TimelineInstant.NOW
-            val knownEnd = end
-            if (knownEnd != null) {
-                durationDaysEnd = knownEnd
-            }
+            var durationDaysEnd = end ?: TimelineInstant.NOW
             val hardEnd = hardStop?.getEnd()
             if (hardEnd != null && hardEnd.isBefore(durationDaysEnd)) {
                 durationDaysEnd = hardEnd
             }
-            durationDays = durationDaysStart!!.getDifferenceInDays(durationDaysEnd).toLong()
+            durationDays = durationDaysStart.getDifferenceInDays(durationDaysEnd).toLong()
         }
         return durationDays
     }
