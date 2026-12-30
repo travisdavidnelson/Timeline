@@ -4018,9 +4018,9 @@ xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="9800px" height
 <g><a xlink:href="http://en.wikipedia.org/wiki/Hakor" target="_blank"><rect id="Hakor" x="8524" y="304" width="39" height="25" class="egyptian"/><title>Hakor (392 BC - 379 BC)</title><g><rect x="8524" y="304" width="39" height="25" class="king"/><title>king (392 BC - 379 BC)</title></g>
 
 <text x="8526" y="323" class="semimajor">HAKOR</text></a></g>
-<g><a xlink:href="http://en.wikipedia.org/wiki/Nepherites_II" target="_blank"><rect id="Nepherites_II" x="8563" y="339" width="1" height="15" class="egyptian"/><title>Nepherites II (379 BC - 380 BC)</title><g><rect x="8563" y="339" width="1" height="15" class="king"/><title>king (379 BC - 380 BC)</title></g>
+<g><a xlink:href="http://en.wikipedia.org/wiki/Nepherites_II" target="_blank"><rect id="Nepherites_II" x="8560" y="339" width="3" height="15" class="egyptian"/><title>Nepherites II (380 BC - 379 BC)</title><g><rect x="8560" y="339" width="3" height="15" class="king"/><title>king (380 BC - 379 BC)</title></g>
 
-<text x="8564" y="350" class="minor">NEPHERITES II</text></a></g>
+<text x="8561" y="350" class="minor">NEPHERITES II</text></a></g>
 
 <text x="8503" y="259" class="dynasty">EGYPT XXVIIII</text><g><a xlink:href="http://en.wikipedia.org/wiki/Nectanebo_I" target="_blank"><rect id="Nectanebo_I" x="8560" y="436" width="54" height="25" class="egyptian"/><title>Nectanebo I (380 BC - 362 BC)</title><g><rect x="8560" y="436" width="54" height="25" class="king"/><title>king (380 BC - 362 BC)</title></g>
 
@@ -5283,9 +5283,9 @@ xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="9800px" height
 <g><a xlink:href="http://en.wikipedia.org/wiki/Artaxerxes_I" target="_blank"><rect id="Artaxerxes_I" x="8307" y="5522" width="121" height="25" class="achaemenid"/><title>Artaxerxes I (8/465 BC - 424 BC)</title><g><rect x="8307" y="5522" width="121" height="25" class="kingOfKings"/><title>kingOfKings (8/465 BC - 424 BC)</title></g>
 
 <text x="8309" y="5541" class="semimajor">ARTAXERXES I</text></a></g>
-<g><a xlink:href="http://en.wikipedia.org/wiki/Xerxes_II" target="_blank"><rect id="Xerxes_II" x="8428" y="5557" width="1" height="15" class="achaemenid"/><title>Xerxes II (424 BC - 425 BC)</title><g><rect x="8428" y="5557" width="1" height="15" class="kingOfKings"/><title>kingOfKings (424 BC - 425 BC)</title></g>
+<g><a xlink:href="http://en.wikipedia.org/wiki/Xerxes_II" target="_blank"><rect id="Xerxes_II" x="8425" y="5557" width="3" height="15" class="achaemenid"/><title>Xerxes II (425 BC - 424 BC)</title><g><rect x="8425" y="5557" width="3" height="15" class="kingOfKings"/><title>kingOfKings (425 BC - 424 BC)</title></g>
 
-<text x="8429" y="5568" class="minor">XERXES II</text></a></g>
+<text x="8426" y="5568" class="minor">XERXES II</text></a></g>
 <g><a xlink:href="http://en.wikipedia.org/wiki/Sogdianus" target="_blank"><rect id="Sogdianus" x="8428" y="5582" width="3" height="15" class="achaemenid"/><title>Sogdianus (424 BC - 423 BC)</title><g><rect x="8428" y="5582" width="3" height="15" class="kingOfKings"/><title>kingOfKings (424 BC - 423 BC)</title></g>
 
 <text x="8429" y="5593" class="minor">SOGDIANUS</text></a></g>
