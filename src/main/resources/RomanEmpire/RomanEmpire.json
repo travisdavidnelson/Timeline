@@ -28,19 +28,22 @@
       "minor": 15,
       "semimajor": 20,
       "major": 40,
-      "transformational": 50
+      "transformational": 50,
+      "petty": 8
     },
     "importanceYOffsets": {
       "minor": 10,
       "semimajor": 13,
       "major": 23,
-      "transformational": 35
+      "transformational": 35,
+      "petty": 8
     },
     "importanceXOffsets": {
       "minor": 2,
       "semimajor": 2,
       "major": 2,
-      "transformational": 2
+      "transformational": 2,
+      "petty": 0
     }
   },
   "backgroundEvents": [],
@@ -48,10 +51,6 @@
     {
       "name": "Political",
       "resources": "ancient-rome"
-    },
-    {
-      "name": "Cultural",
-      "resources": "ancient-rome-cultural"
     }
   ]
 }

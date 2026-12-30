@@ -1,2 +1,0 @@
-ERROR YearZero.json: politicalDynastyGroups (Year Zero): unknown field "politicalDynastyGroups" holds people, dynasties or events, which are ignored
-FAILED timeline YearZero: 1 error, 0 warnings; no output written

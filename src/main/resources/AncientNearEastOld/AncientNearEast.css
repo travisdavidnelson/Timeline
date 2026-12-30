@@ -151,3 +151,23 @@
 .ostrogoths 		{fill:black;	stroke:black; stroke-width:1; fill-opacity:0.7}
 .huns 				{fill:yellow;	stroke:black; stroke-width:1; fill-opacity:0.7}
 
+.backgroundMassacre {fill:#bf0000; fill-opacity:1.0}
+.backgroundPlagueMajor {fill:black; fill-opacity:0.6}
+.backgroundSiegeAssyrian {fill:#be0711; fill-opacity:0.9}
+.abbasidCaliphate {fill:#26af2b;	fill-opacity:0.4}
+.ayyubidSultanate {fill:#e5da06;	fill-opacity:0.5}
+.defeat {fill:black;	fill-opacity:1.0}
+.fatimidCaliphate {fill:#06840a;	fill-opacity:0.4}
+.hittiteStrong {fill:#ba841a; stroke:black; stroke-width:0.1; fill-opacity:0.6; box-shadow: -5px -5px 5px #888;}
+.Jehoiakim {fill:blue; stroke:black; stroke-width:0.1; fill-opacity:0.3; box-shadow: -5px -5px 5px #888;}
+.lord {fill:purple;	fill-opacity:0.3}
+.mamlukSultanate {fill:#bfb616;	fill-opacity:0.5}
+.neobabylonian {fill:green; stroke:black; stroke-width:0.1; fill-opacity:0.5; box-shadow: -5px -5px 5px #888;}
+.ottoman {fill:#238705;	fill-opacity:0.4}
+.palmyra {fill:#e570dd;fill-opacity:0.4}
+.pontus {fill:purple;fill-opacity:0.6}
+.prophet {fill:gold; stroke:gold; stroke-width:0.1; fill-opacity:0.8; box-shadow: -5px -5px 5px #888;}
+.rashidunCaliphate {fill:#0aad0f;	fill-opacity:0.3}
+.sassanid {fill:#28efef;fill-opacity:0.4}
+.umayyadCaliphate {fill:#08870c;	fill-opacity:0.3}
+.victory {fill:gold;		fill-opacity:0.8}

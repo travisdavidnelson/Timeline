@@ -81,3 +81,6 @@
 /*.romulus1 {fill:red;fill-opacity:0.5}*/
 /*.romulus2 {fill:purple;stroke:black;stroke-width:1;fill-opacity:0.2}*/
 /*#Romulus {fill-opacity:1.0}*/
+.channel {font-family: serif; font-size: 60px; fill:#000000; fill-opacity:0.3 }
+.yearMajor {font-family: serif; font-size: 18px; font-weight: bold; kerning: 0; stroke:none; fill:#000000;}
+.yearMinor {font-family: serif; font-size: 11px; kerning: 0; stroke:none; fill:#000000;}

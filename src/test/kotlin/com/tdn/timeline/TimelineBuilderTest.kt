@@ -95,12 +95,17 @@ class TimelineBuilderTest {
     fun commandLineWithoutProjectsGeneratesEveryFolder() {
         val root = copyRoot()
         Files.writeString(root.resolve("readme.txt"), "not a project")
+        val broken = Files.createDirectory(root.resolve("Broken"))
+        Files.writeString(broken.resolve("Broken.json"), "{}")
+        Files.writeString(broken.resolve("Broken.css"), "")
         val output = captureOutput { TimelineCommand.run(arrayOf(root.toString())) }
         assertTrue(output.out.contains("Found project folder AncientNearEast"))
         assertTrue(Files.exists(root.resolve("AncientNearEast/output/AncientNearEast.html")))
-        // RomanEmpire now fails validation, so it writes nothing; the run still covers every folder.
         assertTrue(output.out.contains("Found project folder RomanEmpire"))
-        assertTrue(output.out.contains("RomanEmpire/RomanEmpire.json: FAILED"))
+        assertTrue(Files.exists(root.resolve("RomanEmpire/output/RomanEmpire.html")))
+        assertTrue(output.out.contains("Found project folder Broken"))
+        assertTrue(output.out.contains("Broken/Broken.json: FAILED"))
+        assertFalse(Files.exists(root.resolve("Broken/output")))
     }
 
     @Test

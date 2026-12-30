@@ -87,3 +87,45 @@
 /*.romulus1 {fill:red;fill-opacity:0.5}*/
 /*.romulus2 {fill:purple;stroke:black;stroke-width:1;fill-opacity:0.2}*/
 /*#Romulus {fill-opacity:1.0}*/
+.channel {font-family: serif; font-size: 400px; fill:#000000; fill-opacity:0.3 }
+.petty {font-family: serif; font-size: 10px; kerning: 1; stroke:none; fill:#000000;}
+.yearMajor {font-family: serif; font-size: 50px; kerning: 0; stroke:none; fill:#000000;}
+.yearMinor {font-family: serif; font-size: 25px; kerning: 0; stroke:none; fill:#000000;}
+.backgroundBattle {fill:red; fill-opacity:0.8}
+.backgroundBattleDefeat {fill:red; fill-opacity:0.9}
+.backgroundConference {fill:#604b18; fill-opacity:0.6}
+.backgroundConspiracy {fill:red; fill-opacity:0.6}
+.backgroundCoup {fill:#b20516; fill-opacity:1.0}
+.backgroundFamine {fill:black; fill-opacity:0.5}
+.backgroundMassacre {fill:#bf0000; fill-opacity:1.0}
+.backgroundMinorRebellion {fill:#C00000; fill-opacity:0.3}
+.backgroundMutiny {fill:#C00000; fill-opacity:0.6}
+.backgroundPlagueMajor {fill:black; fill-opacity:0.6}
+.backgroundReignOfTerror {fill:#C00000; fill-opacity:0.6}
+.backgroundRevolt {fill:#C00000; fill-opacity:0.6}
+.backgroundRiot {fill:#b24a05; fill-opacity:0.6}
+.backgroundSack {fill:red; fill-opacity:0.9}
+.backgroundSiege {fill:#ad0126; fill-opacity:0.7}
+.backgroundWar {fill:#ad0126; fill-opacity:0.5}
+.assassination {fill:red;	    fill-opacity:1.0}
+.assassinationAttempt {fill:red;	    fill-opacity:0.8}
+.commission {fill:brown;	fill-opacity:0.4}
+.defeat {fill:black;	fill-opacity:1.0}
+.defendant {fill:black;	fill-opacity:0.3}
+.foregroundReputationalStain {fill:black; fill-opacity:1.0}
+.german {fill:#5851d6;fill-opacity:0.3}
+.germanicBarbarian {fill:#7f261f; fill-opacity:0.3}
+.houseArrest {fill:grey;	    fill-opacity:0.6}
+.imperialAdvisor {fill:purple;	fill-opacity:0.4}
+.minorKing {fill:purple;	fill-opacity:0.4}
+.notableWork {fill:gold;		fill-opacity:1.0}
+.null {fill:black;	fill-opacity:1.0}
+.palaceChamberlain {fill:purple;	fill-opacity:0.5}
+.proconsul {fill:blue;		fill-opacity:0.5}
+.procurator {fill:blue;		fill-opacity:0.3}
+.rebel {fill:black;	fill-opacity:0.5}
+.romanNewMan {fill:#718d99; stroke:blue; stroke-width:1.0; fill-opacity:0.7; box-shadow: -5px -5px 5px #888;}
+.senator {fill:blue;		fill-opacity:0.3}
+.statesman {fill:blue;		fill-opacity:0.4}
+.urbanPrefect {fill:#C00000;	fill-opacity:0.6}
+.victory {fill:gold;		fill-opacity:0.8}

@@ -56,7 +56,14 @@ class ProjectValidator(
         if (!cssFile.isFile) {
             problems.error(cssFile.path, "", null, "the CSS file for this timeline is missing")
         } else {
-            css = readFile(cssFile)
+            css = readFile(cssFile)?.let { text ->
+                // Keep the previous output: every CSS line ends with a newline.
+                buildString {
+                    text.reader().buffered().useLines { lines ->
+                        for (line in lines) append(line).append('\n')
+                    }
+                }
+            }
         }
 
         val text = if (!inputFile.isFile) {
