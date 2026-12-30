@@ -1,0 +1,5 @@
+=== AncientNearEast.json ===
+channel=Assyria / Armenia ancient-assyria,ancient-armenia; resource=history/ancient-armenia.json
+Caught exception processing channel Assyria / Armenia ancient-assyria,ancient-armenia
+java.lang.NullPointerException
+  at com.tdn.util.ModelBuilder.deserialize
