@@ -4,7 +4,7 @@ No height for importance petty
 channel=Political ancient-rome; resource=history/ancient-rome.json; dynasty=Optimates; last person=Quintus Caecilius Metellus Numidicus (c. 160 BC - 91 BC)
 Caught exception processing channel Political ancient-rome
 java.lang.NullPointerException
-  at com.tdn.timeline.svg.TimelineSvgBuilder.getPersonSVG
+  at com.tdn.timeline.svg.DynastyRenderer.drawPerson
 channel=Cultural ancient-rome-cultural; resource=history/ancient-rome-cultural.json
 Caught exception processing channel Cultural ancient-rome-cultural
 java.lang.NullPointerException
