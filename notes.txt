@@ -10,6 +10,7 @@ TODO
     - variable approximations
         - update timespan model so startApproximate and endApproximate specify a duration
         - or "true" in which case use default from configuration
+    - ensure a good interface for generating great timelines
     - other design/implementation suggestions?
 
 
