@@ -1,5 +1,19 @@
 TODO
 
+20261230
+    - prep
+        - translate from java to kotlin
+        - full unit test coverage
+    - improved error handling: i wanna known when something failed
+    - make modal infinitely recursive
+        - update timeline builder to handle this
+    - variable approximations
+        - update timespan model so startApproximate and endApproximate specify a duration
+        - or "true" in which case use default from configuration
+    - other design/implementation suggestions?
+
+
+
 
 20210326
     Consider the Infinitely Recursive Model
