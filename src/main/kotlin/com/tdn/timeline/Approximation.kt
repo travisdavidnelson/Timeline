@@ -7,6 +7,7 @@ package com.tdn.timeline
  * - absent, `false` or `"false"`: [Exact]
  * - `true` or `"true"`: [Default], meaning the timeline's configured default
  * - a duration string: [Duration]
+ * - a date string, which [TimespanDeserializer] converts into an equivalent [Duration]
  *
  * Duration strings use the same units as timespan durations: a whole number followed by
  * `y` (years), `m` (months), `w` (weeks) or `d` (days), for example `"25y"`, `"6m"` or `"10d"`.
@@ -42,13 +43,16 @@ sealed class Approximation {
             val amount = match.groupValues[1].toLongOrNull() ?: return null
             if (amount <= 0L || amount > MAX_DAYS) return null
             val days = when (match.groupValues[2]) {
-                "y" -> Math.round(amount * 365.25)
+                "y" -> Math.round(yearDays(amount))
                 "m" -> amount * 30
                 "w" -> amount * 7
                 else -> amount
             }
             return if (days <= MAX_DAYS) days.toDouble() else null
         }
+
+        /** Timeline days in a whole number of years, using the average year of 365.25 days. */
+        internal fun yearDays(years: Long): Double = Math.round(years * 365.25).toDouble()
 
         /** Describes why [text] is not a valid duration, or null if it is valid. */
         fun durationProblem(text: String): String? {

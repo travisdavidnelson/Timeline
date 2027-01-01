@@ -7,15 +7,17 @@ import com.google.gson.JsonParseException
 import java.lang.reflect.Type
 
 /**
- * Reads an [Approximation] from JSON.
+ * Reads an [Approximation] from JSON without the context of its timespan.
  *
+ * [TimespanDeserializer] reads duration and date strings itself, because a date needs the
+ * start or end it refers to. This adapter reads booleans and durations.
  * Validation reports bad values before drawing. This adapter still rejects them, so a
  * value that skipped validation cannot silently become an approximation.
  */
 class ApproximationAdapter : JsonDeserializer<Approximation> {
     override fun deserialize(json: JsonElement, typeOfT: Type, context: JsonDeserializationContext): Approximation {
         if (!json.isJsonPrimitive) {
-            throw JsonParseException("approximation must be true, false or a duration string")
+            throw JsonParseException("approximation must be " + ApproximationValues.ACCEPTED)
         }
         val primitive = json.asJsonPrimitive
         if (primitive.isBoolean) {
@@ -28,9 +30,9 @@ class ApproximationAdapter : JsonDeserializer<Approximation> {
                 "false" -> return Approximation.Exact
             }
             val days = Approximation.parseDurationDays(text)
-                ?: throw JsonParseException("approximation \"$text\" is not true, false or a duration such as \"25y\"")
+                ?: throw JsonParseException("approximation \"$text\" is not " + ApproximationValues.ACCEPTED)
             return Approximation.Duration(days, text.trim())
         }
-        throw JsonParseException("approximation must be true, false or a duration string")
+        throw JsonParseException("approximation must be " + ApproximationValues.ACCEPTED)
     }
 }

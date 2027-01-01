@@ -134,11 +134,11 @@ class ApproximationTest {
         """
         val result = fixture.validate(people = people)
         val prefix = "ERROR history/approx-test.json: dynastyGroups[0].dynasties[0].people"
-        expect(result, """$prefix[0].timespan.startApproximate (Bad Words): startApproximate "25 yrs" is not true, false or a duration such as "25y": unknown unit "yrs" (use y, m, w or d)""")
+        expect(result, """$prefix[0].timespan.startApproximate (Bad Words): startApproximate "25 yrs" is not a valid approximation; accepted values are true, false, a duration such as "25y", "6m", "2w" or "10d", or a date such as "440 BC", "5/1917" or "5/17/1917": unknown unit "yrs" (use y, m, w or d)""")
         expect(result, "$prefix[1].timespan.endApproximate (Negative)", "it is negative")
         expect(result, "$prefix[2].timespan.startApproximate (Zero)", "it is zero")
         expect(result, "$prefix[3].timespan.endApproximate (Number)", "not a number")
-        expect(result, "$prefix[4].timespan.startApproximate (Array)", "must be true, false or a duration string")
+        expect(result, "$prefix[4].timespan.startApproximate (Array)", """must be true, false, a duration such as "25y", "6m", "2w" or "10d", or a date such as "440 BC", "5/1917" or "5/17/1917"""")
         assertNull(result.project)
     }
 

@@ -3,6 +3,10 @@ package com.tdn.timeline.validation
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.tdn.timeline.Approximation
+import com.tdn.timeline.ApproximationBoundary
+import com.tdn.timeline.ApproximationValues
+import com.tdn.timeline.Timespan
+import com.tdn.timeline.TimespanDeserializer
 import com.tdn.timeline.util.TimeUtilities
 import com.tdn.timeline.util.TimelineInstant
 
@@ -32,8 +36,8 @@ internal class TimespanChecks(private val state: ValidationState) {
         if (duration != null && !duration.isJsonNull) {
             durationOk = checkDuration(duration, file, "$path.duration", subject)
         }
-        checkApproximation(span, "startApproximate", file, path, subject)
-        checkApproximation(span, "endApproximate", file, path, subject)
+        checkApproximation(span, ApproximationBoundary.START, start, durationOk, file, path, subject)
+        checkApproximation(span, ApproximationBoundary.END, if (endAbsent(span)) null else end, durationOk, file, path, subject)
         if (use == SpanUse.TIMELINE) {
             if (start == null) problems.error(file, "$path.start", subject, "the timeline timespan has no readable start")
             if (end == null && !durationOk) problems.error(file, "$path.end", subject, "the timeline timespan has no readable end")
@@ -90,26 +94,70 @@ internal class TimespanChecks(private val state: ValidationState) {
         return checkDate(value, file, "$path.$field", subject, field)
     }
 
-    private fun checkApproximation(span: JsonObject, field: String, file: String, path: String, subject: String?) {
+    private fun checkApproximation(
+        span: JsonObject,
+        boundary: ApproximationBoundary,
+        explicitAnchor: TimelineInstant?,
+        durationOk: Boolean,
+        file: String,
+        path: String,
+        subject: String?,
+    ) {
+        val field = boundary.field
         val value = span.get(field) ?: return
         if (value.isJsonNull) return
-        val where = "$path.$field"
+        val where = childPath(path, field)
         if (!value.isJsonPrimitive) {
-            problems.error(file, where, subject, "$field must be true, false or a duration string such as \"25y\"")
+            problems.error(file, where, subject, "$field must be " + ApproximationValues.ACCEPTED)
             return
         }
         val primitive = value.asJsonPrimitive
         if (primitive.isBoolean) return
         if (primitive.isNumber) {
-            problems.error(file, where, subject, "$field must be true, false or a duration string such as \"25y\", not a number")
+            problems.error(file, where, subject, "$field must be " + ApproximationValues.ACCEPTED + ", not a number (write dates and durations as strings)")
             return
         }
         val text = primitive.asString
         if (text.trim() == "true" || text.trim() == "false") return
-        val problem = Approximation.durationProblem(text)
-        if (problem != null) {
-            problems.error(file, where, subject, "$field \"$text\" is not true, false or a duration such as \"25y\": $problem")
+
+        var anchor = explicitAnchor
+        val explicit = if (boundary == ApproximationBoundary.START) span.hasValue("start") else !endAbsent(span)
+        var anchorInvalid = anchor == null && explicit
+        val usesDuration = boundary == ApproximationBoundary.END && !explicit && span.hasValue("duration")
+        if (usesDuration && Approximation.parseDurationDays(text) == null && span.hasValue("start")) {
+            try {
+                val start = readableDate(span.get("start"))
+                if (start == null || !durationOk) {
+                    anchorInvalid = true
+                } else {
+                    anchor = Timespan().apply {
+                        this.start = start
+                        durationDays = TimespanDeserializer.parseDurationInDays(span.get("duration").asString)
+                    }.getEnd()
+                }
+            } catch (_: RuntimeException) {
+                problems.error(file, where, subject, "$field \"$text\" cannot use the end derived from this timespan's start and duration")
+                return
+            }
         }
+        val known = Timespan().apply {
+            if (boundary == ApproximationBoundary.START) start = anchor else setEnd(anchor)
+        }
+        val problem = ApproximationValues.resolve(boundary, text, known, anchorInvalid).problem
+        if (problem != null) problems.error(file, where, subject, problem)
+    }
+
+    /** Reads a date that was already checked, without reporting its problem a second time. */
+    private fun readableDate(value: JsonElement): TimelineInstant? =
+        try {
+            if (value.isJsonPrimitive) TimeUtilities.getInstant(value.asString) else null
+        } catch (_: RuntimeException) {
+            null
+        }
+
+    private fun endAbsent(span: JsonObject): Boolean {
+        val end = span.get("end")
+        return end == null || end.isJsonNull || (end.isJsonPrimitive && end.asString.isEmpty())
     }
 
     private fun checkDuration(value: JsonElement, file: String, path: String, subject: String?): Boolean {
